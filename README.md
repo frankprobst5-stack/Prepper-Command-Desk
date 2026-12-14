@@ -1,13 +1,13 @@
-# Project Citadel
+# Fortress Command
 
 **A self-contained, offline-first home command center**: complete media library, secure notes, offline AI assistant (Ollama + Open WebUI), offline encyclopedia (Kiwix), home-school lessons (Kolibri), comprehensive homestead & emergency logistics tracking, and intelligent home automation — all running on your own hardware via Docker, with **zero external internet dependency**.
 
 Everything runs locally on your own machine. When the internet goes down, your entire home command infrastructure stays up.
 
-Free forever, licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later) — see [LICENSE](LICENSE) for the full text. (This covers Citadel's own code — the cockpit dashboard, the media-vault app, install scripts. The bundled services — Ollama, Open WebUI, Kiwix, Kolibri, Flatnotes — are pulled as pre-built container images and keep their own upstream licenses.)
+Free forever, licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later) — see [LICENSE](LICENSE) for the full text. (This covers Fortress Command's own code — the cockpit dashboard, the media-vault app, install scripts. The bundled services — Ollama, Open WebUI, Kiwix, Kolibri, Flatnotes — are pulled as pre-built container images and keep their own upstream licenses.)
 
 <p align="center">
-  <img src="screenshots/cockpit-dashboard.png" alt="Citadel's main cockpit dashboard, showing all enabled module tiles" width="800">
+  <img src="screenshots/cockpit-dashboard.png" alt="Fortress Command's main cockpit dashboard, showing all enabled module tiles" width="800">
 </p>
 
 ---
@@ -144,7 +144,7 @@ Real screenshots of the actual running dashboard — every one of these is a rea
 
 **Settings** — real live service diagnostics, per-module enable/disable, and backup/restore
 <p align="center">
-  <img src="screenshots/settings.png" alt="Citadel System Settings" width="700">
+  <img src="screenshots/settings.png" alt="Fortress Command System Settings" width="700">
 </p>
 
 ---
@@ -183,7 +183,7 @@ lets you turn any of this off later without reinstalling.
 
 Open a terminal and paste:
 ```bash
-curl -fsSL https://raw.githubusercontent.com/frankprobst5-stack/Project-Citadel/main/get-citadel.sh | bash
+curl -fsSL https://raw.githubusercontent.com/frankprobst5-stack/Fortress-Command/main/get-citadel.sh | bash
 ```
 This downloads the repo to `~/citadel` and hands off straight to the real
 installer below (same script, same module picker) — no manual zip/extract
@@ -195,7 +195,7 @@ below instead — both end up in the exact same place.
 ### One-line install (Windows, PowerShell)
 
 ```powershell
-irm https://raw.githubusercontent.com/frankprobst5-stack/Project-Citadel/main/get-citadel.ps1 | iex
+irm https://raw.githubusercontent.com/frankprobst5-stack/Fortress-Command/main/get-citadel.ps1 | iex
 ```
 Same idea — downloads to `%USERPROFILE%\citadel` and hands off to `install.bat`.
 
@@ -222,11 +222,11 @@ Same idea — downloads to `%USERPROFILE%\citadel` and hands off to `install.bat
    downloads the Tactical Map's real map data (~2GB total: a Southwest US
    basemap + terrain) from a GitHub Release the first time — this is a
    one-time download regardless of which modules you picked, and if it
-   fails (slow connection, etc.) the rest of Citadel still comes up fine;
+   fails (slow connection, etc.) the rest of Fortress Command still comes up fine;
    just re-run the installer later to retry the map data alone.
 5. **Open your browser** to **http://localhost:8085**
 
-Everything runs locally. Your entire home infrastructure is now up and running. Nothing in Citadel has a login by default -- fine on a trusted home LAN, worth knowing before exposing any of this beyond it.
+Everything runs locally. Your entire home infrastructure is now up and running. Nothing in Fortress Command has a login by default -- fine on a trusted home LAN, worth knowing before exposing any of this beyond it.
 
 ### Configuration (Optional)
 
@@ -304,7 +304,7 @@ See `appdata/project-vigil/manual.html` for full hardware integration documentat
 1. Wire up a DIY smart device (ESP32 + relay recommended; sketch included)
 2. Configure it to POST a registration packet to `http://<YOUR_CITADEL_IP>:8085/api/register`
 3. Device appears in the **Home Monitor Matrix** module
-4. Toggle on/off from the dashboard; Citadel sends commands back to your device
+4. Toggle on/off from the dashboard; Fortress Command sends commands back to your device
 
 No cloud service, no vendor lock-in.
 
@@ -353,7 +353,7 @@ COCKPIT_PORT=8086  # Changed from 8085
 
 ## The Offline-First Architecture
 
-Citadel is designed from the ground up to work **with or without the internet:**
+Fortress Command is designed from the ground up to work **with or without the internet:**
 
 ### When Internet Is Down
 - ✅ Dashboard available at `http://localhost:8085`
@@ -367,19 +367,19 @@ Citadel is designed from the ground up to work **with or without the internet:**
 - ✅ Serves other devices on your LAN (see below)
 
 ### When Internet Is Up
-- Citadel still doesn't phone home; it's fully self-contained
+- Fortress Command still doesn't phone home; it's fully self-contained
 - You *can* optionally configure external services (e.g., real Project IBRIS radar daemon), but nothing requires it
 
 ### Serving Other Devices on Your LAN
 
-Citadel runs an internal HTTP server that other devices on your local network can access **even if your internet connection is down:**
+Fortress Command runs an internal HTTP server that other devices on your local network can access **even if your internet connection is down:**
 
 - **Smart devices** can register and receive control commands at `http://<citadel-ip>:8085/api/register` and `http://<citadel-ip>:8085/api/toggle`
 - **Laptops, tablets, phones** on your LAN can access the full dashboard at `http://<citadel-ip>:8085`
 - **IoT sensors** can query the device registry at `http://<citadel-ip>:8085/api/grid`
 - **Media streaming** to other devices works through the vault API at `/files/videos/`, `/files/mp3s/`, `/files/pdfs/`
 
-This makes Citadel a true **network hub for your home** — a central command and data center that keeps functioning when the internet fails.
+This makes Fortress Command a true **network hub for your home** — a central command and data center that keeps functioning when the internet fails.
 
 ---
 
@@ -436,7 +436,7 @@ All changes are hot-reloaded or require a simple `docker compose restart <servic
 
 GNU General Public License v3.0 or later. See [LICENSE](LICENSE).
 
-**Important:** This covers Citadel's own original code only (cockpit, media-vault, install scripts, Project Vigil integration, the Muster bridge). It does not relicense anything else. Two other categories of third-party code are involved, both retaining their own original licenses:
+**Important:** This covers Fortress Command's own original code only (cockpit, media-vault, install scripts, Project Vigil integration, the Muster bridge). It does not relicense anything else. Two other categories of third-party code are involved, both retaining their own original licenses:
 - **Bundled container services** (Ollama, Open WebUI, Kiwix, Kolibri, Flatnotes, trunk-recorder, rtl_433, and others) are pulled from their own upstream repositories at install/run time, not redistributed as part of this repo.
 - **Vendored frontend libraries** (MapLibre GL JS, PMTiles, protomaps-themes-base — all BSD-3-Clause) are copied directly into `appdata/cockpit/vendor/` so the offline map works with no build step, with each file's own license notice preserved as a header comment.
 
@@ -446,20 +446,20 @@ See **[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)** for the full, real, v
 
 ## FAQ
 
-**Q: Does Citadel require internet?**  
-A: No. It runs entirely offline. If you have an internet connection, Citadel won't use it. If you lose internet, Citadel keeps working.
+**Q: Does Fortress Command require internet?**  
+A: No. It runs entirely offline. If you have an internet connection, Fortress Command won't use it. If you lose internet, Fortress Command keeps working.
 
-**Q: Can I access Citadel from other devices on my network?**  
+**Q: Can I access Fortress Command from other devices on my network?**  
 A: Yes. From any device on your LAN, visit `http://<citadel-host-ip>:8085`. Smart home devices can register at `/api/register`. Everything works even if internet is down.
 
 **Q: What if I already run Ollama locally?**  
-A: Citadel's Ollama container is mapped to port 11500 by default (not 11434) to avoid conflicts. You can adjust `OLLAMA_PORT` in `.env`.
+A: Fortress Command's Ollama container is mapped to port 11500 by default (not 11434) to avoid conflicts. You can adjust `OLLAMA_PORT` in `.env`.
 
 **Q: Can I export my logistics data?**  
 A: The SQLite database is stored at `appdata/media-vault/citadel.db`. Back it up anytime. Standard SQLite tools can read it.
 
 **Q: Is this meant to replace a commercial product like Project NOMAD?**  
-A: Yes — Citadel was built explicitly as a free, self-hosted alternative. You own all your data; nothing is stored in the cloud.
+A: Yes — Fortress Command was built explicitly as a free, self-hosted alternative. You own all your data; nothing is stored in the cloud.
 
 **Q: Can I run this on Raspberry Pi?**  
 A: Not officially tested yet. Ollama and Kolibri are heavy; Pi hardware would struggle. See [ROADMAP.md](ROADMAP.md) for the plan to split lightweight vs. resource-intensive services.
