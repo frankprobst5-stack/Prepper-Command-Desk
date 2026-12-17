@@ -1674,3 +1674,67 @@ rename, with the same trademark diligence every other ecosystem project has alre
 through (Bedrock→Undercroft, Drawbridge→Gated), is now a real, necessary task -- see Citadel's
 own `ROADMAP.md` for the cross-reference, and the name search itself logged separately below as
 it happens.
+
+## Real name search, run start to finish: "Fortress Command" itself has a direct conflict, "Prepper Command Desk" wins (2026-12-16)
+
+Before assuming a new name was even needed, checked whether the 2026-12-14 rename
+("Project Citadel" &rarr; "Fortress Command") already covered this -- it didn't, for a specific
+reason: that rename solved the *internal* overlap with Citadel OS's own name, Frank's own call
+at the time, but was never checked against outside trademarks the way Gated/Undercroft/
+Baneward/Muster/Moduloom all were.
+
+**Real, serious conflict found on "Fortress Command" itself**: it's the actual, current product
+name of a live commercial platform -- Fortress Information Security, LLC's AI-powered risk-
+management platform (`fortressinfosec.com/fortress-platform`), same broad field (software/
+security platforms), with their **FORTRESS** word mark live and registered (Reg. #5076232,
+Computer & Software Services class). Not an adjacent-field near-miss like the candidates
+checked next -- the identical two-word name, same category, from a company actively using it
+today. Ruled out as the permanent public brand on that basis.
+
+**Candidates screened, in order, via web search** (a preliminary screen, not the authoritative
+`tmsearch.uspto.gov` query -- neither browser path to that live site worked this session,
+Chrome extension disconnected and the in-app preview can't open external URLs on this install;
+named honestly rather than skipped):
+- **Redoubt** -- clean (only unrelated-field hits: a knife maker, a small book press), fit the
+  ecosystem's existing castle-naming convention (Citadel, WayStation, Gated, Undercroft) well,
+  but superseded once a better-fitting option came up.
+- **Garrison**, **Bailey** -- no direct software hits, but both are common enough words/surnames
+  that real background noise in the full register is likely beyond what five search results
+  show.
+- **Parapet** -- rejected outright: a real, live, registered mark (Reg. #5494453) exists for
+  downloadable data-management/reporting software, almost exactly this project's own category.
+- **Bulwark** -- elevated risk: a live mark in the Computer Product/Electrical & Scientific
+  class exists, plus Bulwark is already a well-known real workwear brand.
+- **Home Command Desk** -- clean, no exact-phrase conflict found. Broke from the ecosystem's
+  castle-naming convention deliberately, matching the role Moduloom already plays as the one
+  project that doesn't chase the fortress theme.
+- **Prepper Command Desk** -- also clean, no exact-phrase conflict. One real, non-legal data
+  point: an existing open-source GitHub project (`yoaquim/prepper`) describes itself almost
+  word-for-word the same way ("Household Preparedness Command Center") -- a real conceptual
+  neighbor, not a trademark issue, since GitHub project names aren't registered marks and the
+  actual phrasing differs.
+
+**Decided: "Prepper Command Desk."** Frank's own reasoning: "it is exactly what it is and what
+its for" -- the name describes the real, actual function (comms, map, Vault, recipes, homestead
+logistics, first aid, home monitoring -- a real household's preparedness command center) rather
+than reaching for an invented or purely thematic name. **P.C.D. is informal shorthand only, not
+the primary brand** -- same reasoning as `H.C.D.` above: the acronym is heavily overloaded
+elsewhere (Qualcomm chipset codenames, printed-circuit design, IBM's old PC division) and none
+of this ecosystem's other real names (Citadel, WayStation, Gated, Undercroft, Baneward, Muster,
+Moduloom) lean on an acronym as their actual brand.
+
+**Not yet done, named honestly rather than rushed**:
+1. **The real, authoritative `tmsearch.uspto.gov` check** -- this session's preliminary
+   web-search screen came back clean, but the same real diligence Gated and Bedrock got (Frank
+   running the actual government database query himself) hasn't happened yet for "Prepper
+   Command Desk." Worth doing before this is fully final.
+2. **The actual technical rename**, now larger than the 2026-12-14 pass deferred: the GitHub
+   repo (`Fortress-Command` &rarr; a real new name), the local clone directory
+   (`~/fortress-command`), the git remote URL, outward-facing branding
+   (`README.md`/`ARTICLE.md`), the 17 `citadel-`-prefixed `docker-compose.yml` service names,
+   the 3 `CITADEL_*` env vars, the real 51MB `citadel.db` with live homestead-logistics data in
+   it, and the `get-citadel.sh`/`.ps1` install scripts. **Deliberately not attempted in this same
+   pass**: the 2026-12-14 entry above already named the real reason to do this one carefully --
+   that stack wasn't running when the first rename happened; this one is live right now
+   (restarted today), so a rename touching Docker service names/env vars needs its own real,
+   tested pass, not a rushed one stacked onto a naming decision made minutes ago.
