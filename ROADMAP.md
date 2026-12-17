@@ -1738,3 +1738,61 @@ Moduloom) lean on an acronym as their actual brand.
    that stack wasn't running when the first rename happened; this one is live right now
    (restarted today), so a rename touching Docker service names/env vars needs its own real,
    tested pass, not a rushed one stacked onto a naming decision made minutes ago.
+
+**Also checked, same session: "Homestead Command"** -- Frank's own real USPTO self-check came
+back 0 formal registrations, but a web search found a real, live, already-named feature with
+that exact phrase ("Homestead Command" in HomesteadOS, a Homestead Planner & Records app --
+"turns a wall-mounted tablet into a dedicated command center for the whole family," managing
+chores/schedules/animal records/garden planner/inventory). Not a registered-mark conflict, but
+the identical name doing essentially the same job -- ruled out for the same practical reason
+Fortress Command itself was. **Prepper Command Desk stays the real, final decision.**
+
+## GitHub rename executed and the repo made public, real privacy audit run first (2026-12-16)
+
+Frank's own call: lock in Prepper Command Desk and go public now, to stop anyone else from
+taking the name while real people are already asking to use this project. Before touching
+visibility, ran a real secrets/privacy audit -- same discipline Baneward and Project Vigil got
+before they went public (see `project_github_reuse_policy` precedent), not skipped just because
+this repo had already been private a while:
+
+- **`.env` never committed**, in the full history, not just the current tree (`git log --all
+  --diff-filter=A` confirms it). Only `.env.example` is tracked, and every value in it is blank.
+- **`citadel.db` never tracked** -- `.gitignore` excludes it at `appdata/media-vault/citadel.db`,
+  confirmed via `git ls-files`.
+- **Full-history scan for real secret patterns** (API keys, tokens, passwords, private-key
+  headers) across every commit, not just the current tree -- the only two hits were a literal
+  `"YOUR_WIFI_PASSWORD"` placeholder string in an ESP32 firmware template, nothing real.
+- **Personal-location leak check**: "Howardwick" (Frank's own real town, already named in
+  `.gitignore`'s own comment explaining why `garden.html` is excluded) does not appear anywhere
+  else in tracked files. Phone numbers found in tracked files are all legitimate public
+  reference numbers (Project Gutenberg's own standard etext footer, US Poison Control) -- not
+  personal. GPS-coordinate-shaped patterns found are generic world-boundary GeoJSON data, not
+  real personal locations.
+- **`.gitignore` itself is already real, deliberate, and well-documented** -- family photos,
+  the real garden layout, SDR channel configs, station callsign/GPS config, and API tokens are
+  all named and excluded with their own real reasoning comments, not a generic boilerplate file.
+
+**Clean. Executed, in order:**
+1. `gh repo rename Prepper-Command-Desk` -- GitHub repo renamed
+   (`frankprobst5-stack/Fortress-Command` &rarr; `frankprobst5-stack/Prepper-Command-Desk`); the
+   local `origin` remote updated automatically, confirmed via `git remote get-url origin`.
+2. `gh repo edit --visibility public` -- repo is now real and public.
+3. **Outward-facing branding updated**, same scope as the 2026-12-14 rename's own precedent
+   (title and every standalone prose use, not the deferred identifier surfaces below): every
+   "Fortress Command"/"Fortress-Command" occurrence in `README.md` (17) and `ARTICLE.md` (25)
+   replaced with "Prepper Command Desk"/"Prepper-Command-Desk", including the one-line installer
+   URLs (`raw.githubusercontent.com/.../Prepper-Command-Desk/main/get-citadel.sh`) -- the actual
+   filenames (`get-citadel.sh`/`.ps1`) are untouched, same deferred-identifier reasoning as
+   below. **`ROADMAP.md` itself deliberately left alone** -- its own historical entries said
+   "Fortress Command" because that was the real name at the time; rewriting history to pretend
+   it was always "Prepper Command Desk" would be dishonest, not tidy.
+4. **Real logo and module-icon set added**, provided by Frank: `branding/logo.jpeg` (hexagonal
+   compass/vitals mark, "OFF-GRID LOCAL NET - EST. 2026") and `branding/module-icons.jpeg` (eight
+   matching module badges: comms, map, media, education, homestead/medical, AI, security camera,
+   tools). Logo wired into `README.md`'s own header.
+
+**Still deferred, unchanged from above, not rushed into this same pass**: the local clone
+directory name (still `~/fortress-command`), the 17 `citadel-`-prefixed `docker-compose.yml`
+service names, the 3 `CITADEL_*` env vars, the live `citadel.db` filename itself, and the
+`get-citadel.sh`/`.ps1` install-script names -- all real identifier surfaces that need a tested
+pass with the stack stopped, not touched while it's running.

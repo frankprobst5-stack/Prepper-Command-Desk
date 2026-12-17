@@ -1,10 +1,10 @@
-# Fortress Command: Your Home Command Center When the Internet Fails
+# Prepper Command Desk: Your Home Command Center When the Internet Fails
 
 When the power grid collapses, the internet goes dark, or your neighborhood loses connectivity for days, most people are left scrambling. Their smart home becomes dumb. Their media libraries are inaccessible. Their emergency protocols are locked behind cloud services. Their medical references are unreachable.
 
 But what if you had **everything you needed running on hardware you own, serving your entire home network, regardless of what happens to the outside world?**
 
-That's Fortress Command.
+That's Prepper Command Desk.
 
 ---
 
@@ -29,9 +29,9 @@ When an outage hits, you lose:
 
 ---
 
-## Introducing Fortress Command
+## Introducing Prepper Command Desk
 
-Fortress Command is a **complete, self-hosted home command center** that runs entirely on your own hardware — a single machine running Docker — and serves your entire household (and your LAN) with **zero dependence on the internet**.
+Prepper Command Desk is a **complete, self-hosted home command center** that runs entirely on your own hardware — a single machine running Docker — and serves your entire household (and your LAN) with **zero dependence on the internet**.
 
 Think of it as a local-first operating system for your home. Open a browser to `http://localhost:8085` (or from any device on your network), and you have access to:
 
@@ -51,7 +51,7 @@ A unified command center with 12 integrated modules:
 
 ### 📊 **Production-Grade Inventory System**
 
-Fortress Command includes a full **SQLite-backed logistics database** for serious preparedness:
+Prepper Command Desk includes a full **SQLite-backed logistics database** for serious preparedness:
 
 - **Food Storage Ledger** — Track provisions, freeze-dried storage, shelf life dates, calorie counts
 - **Fuel Management** — Monitor gasoline, diesel, propane, rotation schedules
@@ -59,7 +59,7 @@ Fortress Command includes a full **SQLite-backed logistics database** for seriou
 - **Orchard & Livestock** — Log fruit trees, animal herds, health records, production yields
 - **Botanical Garden Database** — Year-over-year crop records (2025–2028), spring/fall planting cycles, fertilization schedules, pest management, total yield tracking
 
-When the internet is gone and you need to know how much food is in storage or which trees are producing this season, **Fortress Command has the answer**.
+When the internet is gone and you need to know how much food is in storage or which trees are producing this season, **Prepper Command Desk has the answer**.
 
 ### 🏠 **Smart Home Hub (Project Vigil)**
 
@@ -79,7 +79,7 @@ Includes a complete **Arduino sketch for ESP32** so you can build your own smart
 
 Imagine this: It's 3 AM. A storm knocked out power in your region. The grid is down. Internet is gone. Cell towers are offline.
 
-**Without Fortress Command:**
+**Without Prepper Command Desk:**
 - Your "smart home" is now just a house full of dead devices
 - You can't access your medical files or emergency protocols
 - Your kids need to study, but their learning platform is in the cloud
@@ -87,7 +87,7 @@ Imagine this: It's 3 AM. A storm knocked out power in your region. The grid is d
 - You can't control solar power systems or water pumps
 - You're flying blind, making decisions without data
 
-**With Fortress Command:**
+**With Prepper Command Desk:**
 - Your entire home infrastructure keeps running on local power
 - You open a browser (on laptop, tablet, any device) and access the command center
 - You see how much fuel you have, what food is in storage, which crops are ready
@@ -102,7 +102,7 @@ Imagine this: It's 3 AM. A storm knocked out power in your region. The grid is d
 
 ## It's Not Just for Doomsday Preppers
 
-You don't have to be building a bunker to benefit from Fortress Command.
+You don't have to be building a bunker to benefit from Prepper Command Desk.
 
 - **Homesteaders** use it to manage their orchard, livestock, and crop rotation data
 - **Homeschooling families** rely on the offline education platform and media library
@@ -117,7 +117,7 @@ You don't have to be building a bunker to benefit from Fortress Command.
 
 ## The Technical Reality: It Actually Works
 
-Fortress Command runs on Docker, meaning it works on:
+Prepper Command Desk runs on Docker, meaning it works on:
 - **Linux** (desktop, server, NAS, even old laptops)
 - **macOS** (Intel or Apple Silicon)
 - **Windows** (with Docker Desktop)
@@ -143,12 +143,12 @@ This isn't a hobby project that might break. It's built on infrastructure design
 
 ---
 
-## What Makes Fortress Command Different
+## What Makes Prepper Command Desk Different
 
 ### ✅ **Truly Offline-First**
 Not "cloud-optional." Not "works better offline." **Actually offline.**
 
-When your internet is down, Fortress Command doesn't degrade. It doesn't phone home. It doesn't sync with a cloud service. Everything keeps working exactly as it did before.
+When your internet is down, Prepper Command Desk doesn't degrade. It doesn't phone home. It doesn't sync with a cloud service. Everything keeps working exactly as it did before.
 
 ### ✅ **Comprehensive**
 You're not stitching together a dozen single-purpose tools. You get a unified command center where media, education, emergency reference, home automation, and logistics all live in one place.
@@ -171,7 +171,7 @@ The ROADMAP is public and honest. Known gaps are documented. It's built by someo
 
 **Installation takes 5 minutes:**
 
-1. Download and unzip Fortress Command
+1. Download and unzip Prepper Command Desk
 2. Run `install.sh` (Linux/macOS) or `install.bat` (Windows)
 3. Open `http://localhost:8085` in your browser
 4. Your command center is live
@@ -189,7 +189,7 @@ The ROADMAP is public and honest. Known gaps are documented. It's built by someo
 
 ## The Homestead Angle
 
-If you're growing food, keeping livestock, or managing land, Fortress Command is a **complete management tool**:
+If you're growing food, keeping livestock, or managing land, Prepper Command Desk is a **complete management tool**:
 
 - Track seed varieties and crop yields year-over-year
 - Log fertilization schedules and pest pressures
@@ -198,7 +198,7 @@ If you're growing food, keeping livestock, or managing land, Fortress Command is
 - Store survival guides, medical references, and emergency protocols
 - All searchable, all local, all persistent
 
-When you need to know "What varieties did I plant in 2024, and what was the yield?" — Fortress Command has the answer.
+When you need to know "What varieties did I plant in 2024, and what was the yield?" — Prepper Command Desk has the answer.
 
 ---
 
@@ -211,7 +211,7 @@ If you're building a resilient home:
 - **Power Restored:** Services restart automatically
 - **Long-term Outage:** You have everything cached and ready
 
-Fortress Command is the central nervous system of a resilient home. It's what keeps you functional when commercial services fail.
+Prepper Command Desk is the central nervous system of a resilient home. It's what keeps you functional when commercial services fail.
 
 ---
 
@@ -231,7 +231,7 @@ Just local infrastructure, doing its job.
 
 ## Real Talk: What It Isn't
 
-Fortress Command is genuinely excellent, but it's not a magic solution:
+Prepper Command Desk is genuinely excellent, but it's not a magic solution:
 
 - **Not a backup to the cloud** — it's a replacement for cloud dependency, not a supplement
 - **Not a network security fortress** — it's designed for your local network, not public exposure
@@ -246,7 +246,7 @@ What it *is*, is a **genuinely capable, offline-first home infrastructure platfo
 
 The roadmap is public and exciting:
 
-- **Raspberry Pi support** — running Fortress Command on modest hardware
+- **Raspberry Pi support** — running Prepper Command Desk on modest hardware
 - **Project IBRIS radar integration** — local signal tracking
 - **SDRTrunk radio decoding** — P25 trunked-radio support for serious communications
 - **Kubernetes-ready containerization** — scale to larger deployments
@@ -268,15 +268,15 @@ Grid resilience is no longer theoretical. It's immediate and practical.
 
 **Building local infrastructure isn't paranoia. It's prudence.**
 
-Fortress Command gives you the tools to do it easily, comprehensively, and affordably.
+Prepper Command Desk gives you the tools to do it easily, comprehensively, and affordably.
 
 ---
 
 ## Get Started Today
 
-**Fortress Command is ready. It's free. It's open source. It works.**
+**Prepper Command Desk is ready. It's free. It's open source. It works.**
 
-1. **Visit the repository:** https://github.com/frankprobst5-stack/Fortress-Command
+1. **Visit the repository:** https://github.com/frankprobst5-stack/Prepper-Command-Desk
 2. **Download the code**
 3. **Run the installer**
 4. **Open http://localhost:8085**
@@ -284,13 +284,13 @@ Fortress Command gives you the tools to do it easily, comprehensively, and affor
 
 The internet will fail. The grid might go down. But your home infrastructure? That stays up. That keeps you connected. That keeps you informed and in control.
 
-**That's Fortress Command.**
+**That's Prepper Command Desk.**
 
 ---
 
 ## Questions?
 
-- **What if I lose power?** Fortress Command runs on whatever powers your home — laptop, NAS, desktop. Pair it with a UPS or solar system and you're golden.
+- **What if I lose power?** Prepper Command Desk runs on whatever powers your home — laptop, NAS, desktop. Pair it with a UPS or solar system and you're golden.
 - **Can multiple people access it?** Yes. Anyone on your network can use it simultaneously.
 - **What if I want to expand it?** The code is open source. Contribute features, fork it, modify it. It's yours.
 - **Is this legal?** Absolutely. It's your hardware, your network, your data.
@@ -302,7 +302,7 @@ The internet will fail. The grid might go down. But your home infrastructure? Th
 
 In a world where connectivity fails, where cloud services disappear, where corporate infrastructure crumbles under pressure, **you want something you own and control.**
 
-Fortress Command is exactly that.
+Prepper Command Desk is exactly that.
 
 It's your home command center. It's your media library. It's your emergency reference. It's your smart home hub. It's your logistics database. It's your insurance policy against infrastructure failure.
 
@@ -310,4 +310,4 @@ It's your home command center. It's your media library. It's your emergency refe
 
 ---
 
-*Fortress Command is free, open-source software licensed under GPL-3.0-or-later. Built for resilience. Built for privacy. Built to stay up when everything else goes down.*
+*Prepper Command Desk is free, open-source software licensed under GPL-3.0-or-later. Built for resilience. Built for privacy. Built to stay up when everything else goes down.*
