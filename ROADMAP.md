@@ -1632,3 +1632,45 @@ large improvement over name-only matching.
 map.html?species=SEAM2`): species→map correctly shaded Texas ragwort's real 69 counties;
 clicking an unrelated county (Coleman, TX) correctly returned all 222 species Baneward has
 documented there, colored by native/introduced. Zero console errors.
+
+## Real-world reversal: this project stays alive as its own product, not fully dismantled (2026-12-16)
+
+This repo was stopped (`docker compose down`) a few days ago to free resources for Gated's own
+build cycle, and restarted today on request. Restarting it surfaced the real question the
+dissolution plan (Citadel's own `ROADMAP.md`, "Project Citadel dissolution, decided
+2026-12-03") hadn't accounted for: **real people are already using this stack and have asked to
+keep it running** -- not a hypothetical future user, an actual current one. That's new
+information the original plan was built without.
+
+**Decided, not a reversal of Citadel OS's own plan -- a correction to what this project's own
+fate was assumed to be:**
+- **Citadel OS stays exactly the plan it already is** -- the full appliance, a shared core,
+  independent per-device/per-person app selection, this year's real priority alongside Gated.
+  Nothing about that changes.
+- **This project (Fortress Command / the thing this repo has always called "Project Citadel"
+  internally) is promoted from "being dismantled" to a real, intentionally-maintained product in
+  its own right** -- for people who want the integrated command-dashboard experience (comms,
+  map, Vault, recipes, homestead logistics, first aid, home monitoring) without committing to a
+  whole new OS install. Runs as a Docker Compose stack on whatever Linux box someone already
+  has (confirmed again today: `cloud9`, `cloud9-redis`, `cockpit`, `flatnotes`, `kiwix`,
+  `kolibri`, `ollama`, `vault-api`, `vigil`, `open-webui`, `whisper` -- eleven real services,
+  all came back up clean).
+- **The module-by-module triage the dissolution plan already uses doesn't change** -- core /
+  standalone app / bundled / dropped stays the real sorting logic for each piece as Citadel OS
+  absorbs what makes sense into its own shared core. The one real addition: "stays here, in this
+  project, under its own name" is now a legitimate fourth outcome for a given module, not an
+  assumption that everything eventually leaves.
+- **Named cost, not glossed over**: this is a third actively-maintained thing in 2026, not two.
+  The honest way to keep that cheap long-term is having this project's own services consume the
+  same `citadel_sdk` core libraries Citadel OS absorbs (Vault search, AI, OCR) as they come
+  available, rather than this repo's own separate Docker-only reimplementations drifting apart
+  from them -- a shared-library relationship between the two projects, not a shared-runtime one.
+  Real follow-on work, not solved today.
+
+**Real consequence, now unavoidable**: the "no naming collision because this project is being
+dismantled" reasoning Citadel's own `ROADMAP.md` used to wave off the `Citadel`/`Project-Citadel`
+name overlap no longer holds if this project keeps existing as a live, separate product. A real
+rename, with the same trademark diligence every other ecosystem project has already gone
+through (Bedrock→Undercroft, Drawbridge→Gated), is now a real, necessary task -- see Citadel's
+own `ROADMAP.md` for the cross-reference, and the name search itself logged separately below as
+it happens.
