@@ -1,4 +1,4 @@
-"""Resolves Citadel's own station location (STATION_LAT/STATION_LON,
+"""Resolves Prepper Command Desk's own station location (STATION_LAT/STATION_LON,
 already set in .env for the Tactical Map) into the real NWS county
 FIPS/UGC zone codes needed to scope emergency alerts to this household —
 see news_matcher.py for why both codes are needed, not just one.
@@ -10,7 +10,7 @@ once — `properties.county` (a URL ending in the real SAME/FIPS county
 code, e.g. ".../zones/county/TXC129") and `properties.forecastZone` (a
 URL ending in the real UGC zone code, e.g. ".../zones/forecast/TXZ019").
 One HTTP call, two stored values, not an extra round trip — confirmed
-live against Citadel's own real station coordinates before writing this,
+live against Prepper Command Desk's own real station coordinates before writing this,
 not assumed from NWS's documentation alone.
 
 Cached in `settings` (a small key/value table, created alongside
@@ -21,7 +21,7 @@ import json
 
 import requests
 
-_NWS_HEADERS = {"User-Agent": "CitadelNewsArchive/1.0 (self-hosted, github.com/frankprobst5-stack/Project-Citadel)"}
+_NWS_HEADERS = {"User-Agent": "PrepperNewsArchive/1.0 (self-hosted, github.com/frankprobst5-stack/Prepper-Command-Desk)"}
 
 
 def resolve_zone_codes(lat, lon, timeout=10):

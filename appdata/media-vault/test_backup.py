@@ -34,7 +34,7 @@ class ShouldExcludeTests(unittest.TestCase):
         # directory, containing app.py/backup.py). Restoring it via the
         # generic walk meant rmtree-ing the live process's own source
         # tree mid-request. Must be handled via extra_paths instead.
-        self.assertTrue(backup.should_exclude("media-vault/citadel.db"))
+        self.assertTrue(backup.should_exclude("media-vault/prepper.db"))
         self.assertTrue(backup.should_exclude("media-vault/app.py"))
 
     def test_similar_but_not_matching_prefix_is_not_excluded(self):
@@ -62,13 +62,13 @@ class CreateAndListBackupsTests(unittest.TestCase):
         with open(self.env_path, "w") as f:
             f.write("MEALIE_API_TOKEN=real-secret-token\n")
         # Simulates vault-api's OWN /app mount -- deliberately OUTSIDE
-        # appdata_root, exactly like the real citadel.db (see module
+        # appdata_root, exactly like the real prepper.db (see module
         # docstring for why this can't be reached via the generic walk).
-        self.citadel_db = os.path.join(self.tmp, "vault-api-app", "citadel.db")
-        os.makedirs(os.path.dirname(self.citadel_db))
-        with open(self.citadel_db, "w") as f:
+        self.prepper_db = os.path.join(self.tmp, "vault-api-app", "prepper.db")
+        os.makedirs(os.path.dirname(self.prepper_db))
+        with open(self.prepper_db, "w") as f:
             f.write("real ledger data")
-        self.extra_paths = {"appdata/media-vault/citadel.db": self.citadel_db}
+        self.extra_paths = {"appdata/media-vault/prepper.db": self.prepper_db}
 
     def tearDown(self):
         shutil.rmtree(self.tmp)
@@ -93,8 +93,8 @@ class CreateAndListBackupsTests(unittest.TestCase):
         )
         with tarfile.open(filepath, "r:gz") as tar:
             names = tar.getnames()
-            content = tar.extractfile("appdata/media-vault/citadel.db").read()
-        self.assertIn("appdata/media-vault/citadel.db", names)
+            content = tar.extractfile("appdata/media-vault/prepper.db").read()
+        self.assertIn("appdata/media-vault/prepper.db", names)
         self.assertEqual(content, b"real ledger data")
 
     def test_create_backup_never_walks_media_vault_generically(self):
@@ -118,7 +118,7 @@ class CreateAndListBackupsTests(unittest.TestCase):
         backup.create_backup(self.appdata, self.env_path, self.backup_dir, timestamp="20260202-000000")
         result = backup.list_backups(self.backup_dir)
         self.assertEqual(len(result), 2)
-        self.assertEqual(result[0]["filename"], "citadel-backup-20260202-000000.tar.gz")
+        self.assertEqual(result[0]["filename"], "prepper-backup-20260202-000000.tar.gz")
 
 
 class RestoreBackupTests(unittest.TestCase):
@@ -134,11 +134,11 @@ class RestoreBackupTests(unittest.TestCase):
         with open(self.env_path, "w") as f:
             f.write("MEALIE_API_TOKEN=original-token\n")
         # Simulates vault-api's OWN /app mount -- see module docstring.
-        self.citadel_db = os.path.join(self.tmp, "vault-api-app", "citadel.db")
-        os.makedirs(os.path.dirname(self.citadel_db))
-        with open(self.citadel_db, "w") as f:
+        self.prepper_db = os.path.join(self.tmp, "vault-api-app", "prepper.db")
+        os.makedirs(os.path.dirname(self.prepper_db))
+        with open(self.prepper_db, "w") as f:
             f.write("original ledger data")
-        self.extra_paths = {"appdata/media-vault/citadel.db": self.citadel_db}
+        self.extra_paths = {"appdata/media-vault/prepper.db": self.prepper_db}
 
     def tearDown(self):
         shutil.rmtree(self.tmp)
@@ -153,7 +153,7 @@ class RestoreBackupTests(unittest.TestCase):
             f.write("CORRUPTED")
         with open(self.env_path, "w") as f:
             f.write("MEALIE_API_TOKEN=corrupted\n")
-        with open(self.citadel_db, "w") as f:
+        with open(self.prepper_db, "w") as f:
             f.write("CORRUPTED DB")
 
         backup.restore_backup(filepath, self.appdata, self.env_path, self.staging, extra_paths=self.extra_paths)
@@ -162,7 +162,7 @@ class RestoreBackupTests(unittest.TestCase):
             self.assertEqual(f.read(), "original note")
         with open(self.env_path) as f:
             self.assertEqual(f.read(), "MEALIE_API_TOKEN=original-token\n")
-        with open(self.citadel_db) as f:
+        with open(self.prepper_db) as f:
             self.assertEqual(f.read(), "original ledger data")
 
     def test_chown_to_is_applied_to_restored_content(self):
@@ -184,7 +184,7 @@ class RestoreBackupTests(unittest.TestCase):
         )
         restored_note = os.path.join(self.appdata, "flatnotes", "note.md")
         self.assertEqual(os.stat(restored_note).st_uid, my_uid)
-        self.assertEqual(os.stat(self.citadel_db).st_uid, my_uid)
+        self.assertEqual(os.stat(self.prepper_db).st_uid, my_uid)
 
     def test_staging_directory_is_cleaned_up_after_restore(self):
         _, filepath, _ = backup.create_backup(self.appdata, self.env_path, self.backup_dir)
@@ -275,11 +275,11 @@ class RestoreBackupTests(unittest.TestCase):
         # actually exercises restore_backup's independent defense.
         os.makedirs(self.backup_dir, exist_ok=True)
         archive_path = os.path.join(self.backup_dir, "old-style-backup.tar.gz")
-        evil_media_vault_file = os.path.join(self.tmp, "old_citadel.db")
+        evil_media_vault_file = os.path.join(self.tmp, "old_prepper.db")
         with open(evil_media_vault_file, "w") as f:
             f.write("a backup made before the media-vault exclusion existed")
         with tarfile.open(archive_path, "w:gz") as tar:
-            tar.add(evil_media_vault_file, arcname="appdata/media-vault/citadel.db")
+            tar.add(evil_media_vault_file, arcname="appdata/media-vault/prepper.db")
 
         backup.restore_backup(archive_path, self.appdata, self.env_path, self.staging)
 

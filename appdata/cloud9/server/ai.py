@@ -13,9 +13,9 @@ import interactivity
 # tagged with both the "ai" and "education" profiles, so it starts
 # automatically whenever Cloud9 (the "education" module) is enabled,
 # with no need to also turn on the separate general-purpose "ai" chat
-# module. citadel-ollama is reachable here because both containers sit
-# on the same `citadel-net` Docker network.
-OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://citadel-ollama:11434")
+# module. prepper-ollama is reachable here because both containers sit
+# on the same `prepper-net` Docker network.
+OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://prepper-ollama:11434")
 # llama3.2:1b -- already pulled for Citadel's general "ai" module and
 # the same size/capability class as the Qwen model this used to bundle,
 # so switching to it costs no extra download.

@@ -20,7 +20,7 @@ subdirectory -- which meant `shutil.rmtree()`-ing the SAME host
 directory the running Flask process's own source code lives in and is
 using as its cwd, mid-request. It failed with "Resource busy" partway
 through and had already deleted backup.py and test_transcription.py
-before failing. `citadel.db` and `notes-data` (the only real user data
+before failing. `prepper.db` and `notes-data` (the only real user data
 actually inside media-vault -- everything else there is source code or
 the already-excluded media library) are instead handled explicitly via
 `extra_paths`, addressed through vault-api's existing dedicated mounts
@@ -82,7 +82,7 @@ def create_backup(appdata_root, env_file_path, backup_dir, extra_paths=None, tim
     os.makedirs(backup_dir, exist_ok=True)
     if timestamp is None:
         timestamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
-    filename = f"citadel-backup-{timestamp}.tar.gz"
+    filename = f"prepper-backup-{timestamp}.tar.gz"
     filepath = os.path.join(backup_dir, filename)
 
     with tarfile.open(filepath, "w:gz") as tar:

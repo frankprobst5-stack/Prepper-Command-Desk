@@ -123,8 +123,8 @@ CONVENTIONAL_SYSTEM_TYPES = {"conventional", "conventionalP25"}
 # own docs: "configures Trunk Recorder to send status messages... to a
 # server"), dialing out to this address -- "scanner-bridge" is the
 # docker-compose service name scanner_bridge.py runs as, same
-# container-name-as-hostname pattern already used for citadel-ollama,
-# citadel-vault-brain, etc. on the shared citadel-net network. Without
+# container-name-as-hostname pattern already used for prepper-ollama,
+# prepper-vault-brain, etc. on the shared prepper-net network. Without
 # this field, real hardware would run and record calls but never emit a
 # single status message -- config.json would look complete and still
 # leave scanner_state.json silently stuck on "no_data" forever.

@@ -17,7 +17,7 @@ of real headlines, not open-ended reasoning.
 import os
 import requests
 
-OLLAMA_HOST = os.environ.get("OLLAMA_REMOTE_HOST", "citadel-ollama")
+OLLAMA_HOST = os.environ.get("OLLAMA_REMOTE_HOST", "prepper-ollama")
 OLLAMA_BASE_URL = f"http://{OLLAMA_HOST}:11434"
 OLLAMA_MODEL = os.environ.get("SITUATION_AI_MODEL", "llama3.2:1b")
 

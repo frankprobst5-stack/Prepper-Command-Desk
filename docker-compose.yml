@@ -38,7 +38,7 @@ services:
   # Layer 1: Your Custom Tactical Dashboard Layout Router
   cockpit:
     image: nginx:alpine
-    container_name: citadel-cockpit
+    container_name: prepper-cockpit
     environment:
       # Passed straight through from .env's own COMPOSE_PROFILES -- the
       # exact same value that decided which containers actually started
@@ -124,7 +124,7 @@ services:
     # needed, confirmed via `docker inspect`.
     mem_limit: 1024m
     networks:
-      - citadel-net
+      - prepper-net
     restart: unless-stopped
 
   # Layer 1.5: Your Native Python Vault Brain
@@ -134,7 +134,7 @@ services:
     # internet access just to come back up. Now a real built image with
     # pinned deps; app.py still volume-mounted below, unchanged.
     build: ./appdata/media-vault
-    container_name: citadel-vault-brain
+    container_name: prepper-vault-brain
     command: sh -c "FLASK_APP=/app/app.py flask run --host=0.0.0.0 --port=5000"
     volumes:
       - ./appdata/media-vault:/app
@@ -174,12 +174,12 @@ services:
       # dockerd bind-mount requests for paths that only exist inside THIS
       # container, which the host doesn't have. Mounting the whole project
       # directory at an IDENTICAL path on both sides is what makes that
-      # line up. CITADEL_HOST_PATH is written into .env by install.sh at
+      # line up. PREPPER_HOST_PATH is written into .env by install.sh at
       # install time (the real absolute path Citadel was installed to on
       # THIS machine) -- apply_compose() in modules_manager.py refuses to
       # run at all if it's not set, rather than mount some placeholder
       # path and fail confusingly later.
-      - ${CITADEL_HOST_PATH:-/citadel-host-path-unset}:${CITADEL_HOST_PATH:-/citadel-host-path-unset}
+      - ${PREPPER_HOST_PATH:-/citadel-host-path-unset}:${PREPPER_HOST_PATH:-/citadel-host-path-unset}
       - ./appdata/media-vault/videos:/app/videos
       - ./appdata/media-vault/mp3s:/app/mp3s
       - ./appdata/media-vault/pdfs:/app/pdfs
@@ -219,12 +219,12 @@ services:
       # claims/field-notes data. BANEWARD_DATA_PATH is the real per-OS
       # Tauri app-data directory Baneward itself writes to (not this
       # repo) -- same "set once in .env, not hand-edited here" pattern
-      # as CITADEL_HOST_PATH above. Left unset, the mount source doesn't
+      # as PREPPER_HOST_PATH above. Left unset, the mount source doesn't
       # exist and the new routes fail closed (sqlite3 "unable to open
       # database file"), not silently serve stale/wrong data.
       - ${BANEWARD_DATA_PATH:-/citadel-baneward-path-unset}:/baneward-data:ro
     environment:
-      - CITADEL_HOST_PATH=${CITADEL_HOST_PATH:-}
+      - PREPPER_HOST_PATH=${PREPPER_HOST_PATH:-}
       # Real fix for a live-reported vulnerability (2026-09-21) -- see
       # cockpit's own comment on this same variable above for the full
       # story. Required on every real request from here on (app.py's
@@ -245,12 +245,12 @@ services:
     # covers that plus a real docker-compose reconcile running inside it.
     mem_limit: 256m
     networks:
-      - citadel-net
+      - prepper-net
     restart: unless-stopped
     # (depends_on: mealie removed 2026-11-24 along with the whole
     # recipes module -- see modules/recipes/ deletion and
     # scripts/migrate_mealie_recipes_to_wiki.py.)
 
 networks:
-  citadel-net:
+  prepper-net:
     driver: bridge

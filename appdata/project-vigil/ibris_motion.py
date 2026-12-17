@@ -29,7 +29,7 @@ import numpy as np
 # else in Citadel, not the nginx-proxied /api/vigil/* path (this talks
 # directly container-to-container, same pattern vault-api uses to reach
 # Mealie).
-VIGIL_URL = os.environ.get("VIGIL_URL", "http://citadel-vigil:8085")
+VIGIL_URL = os.environ.get("VIGIL_URL", "http://prepper-vigil:8085")
 
 # How many consecutive motion-free seconds before resetting the tripline
 # back to SECURE -- avoids flapping ON/OFF on every single frame with no

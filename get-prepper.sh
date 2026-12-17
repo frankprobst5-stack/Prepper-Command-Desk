@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# CITADEL — one-line bootstrap for a brand-new machine, meant to be run
-# straight from GitHub: curl -fsSL <raw-url-to-this-file> | bash
+# PREPPER COMMAND DESK — one-line bootstrap for a brand-new machine, meant
+# to be run straight from GitHub: curl -fsSL <raw-url-to-this-file> | bash
 #
 # Deliberately tiny and readable start to finish (no piped-in binaries,
 # nothing beyond curl+unzip+cd) -- since piping a script straight into
@@ -11,12 +11,12 @@
 # hand would run -- this file adds no install logic of its own.
 set -e
 
-REPO_URL="https://github.com/frankprobst5-stack/Project-Citadel"
+REPO_URL="https://github.com/frankprobst5-stack/Prepper-Command-Desk"
 ARCHIVE_URL="$REPO_URL/archive/refs/heads/main.zip"
-DEST="${CITADEL_INSTALL_DIR:-$HOME/citadel}"
+DEST="${PREPPER_INSTALL_DIR:-$HOME/prepper-command-desk}"
 
 echo "============================================================"
-echo " PROJECT CITADEL — one-line installer"
+echo " PREPPER COMMAND DESK — one-line installer"
 echo "============================================================"
 
 if ! command -v curl >/dev/null 2>&1; then
@@ -26,24 +26,24 @@ if ! command -v curl >/dev/null 2>&1; then
 fi
 
 if [ -d "$DEST" ]; then
-    echo "$DEST already exists -- if that's a previous Citadel install,"
+    echo "$DEST already exists -- if that's a previous Prepper Command Desk install,"
     echo "just run its own install.sh again instead of this bootstrap:"
     echo "  cd $DEST && ./install.sh"
-    echo "To install fresh somewhere else instead, set CITADEL_INSTALL_DIR:"
-    echo "  CITADEL_INSTALL_DIR=~/citadel2 curl -fsSL <this-script-url> | bash"
+    echo "To install fresh somewhere else instead, set PREPPER_INSTALL_DIR:"
+    echo "  PREPPER_INSTALL_DIR=~/prepper-command-desk2 curl -fsSL <this-script-url> | bash"
     exit 1
 fi
 
-TMPZIP="$(mktemp -t citadel-XXXXXX.zip)"
+TMPZIP="$(mktemp -t prepper-XXXXXX.zip)"
 trap 'rm -f "$TMPZIP"' EXIT
 
-echo "Downloading Citadel from $REPO_URL ..."
+echo "Downloading Prepper Command Desk from $REPO_URL ..."
 curl -fsSL -o "$TMPZIP" "$ARCHIVE_URL"
 
 echo "Extracting to $DEST ..."
 # Only the PARENT needs to exist here, not $DEST itself -- the `mv`
-# below renames GitHub's extracted Project-Citadel-main/ to $DEST, which
-# only works as a rename if $DEST doesn't already exist (a real bug
+# below renames GitHub's extracted Prepper-Command-Desk-main/ to $DEST,
+# which only works as a rename if $DEST doesn't already exist (a real bug
 # caught live: pre-creating $DEST with mkdir made `mv` nest the
 # extracted folder INSIDE it instead of renaming it).
 mkdir -p "$(dirname "$DEST")"
@@ -63,13 +63,14 @@ else
         exit 1
     fi
 fi
-# GitHub's archive zip extracts to Project-Citadel-main/, not the plain
-# $DEST name -- rename so CITADEL_HOST_PATH (written by install.sh) and
-# every doc's "cd ~/citadel" instruction still point at a stable path.
-mv "$(dirname "$DEST")/Project-Citadel-main" "$DEST"
+# GitHub's archive zip extracts to Prepper-Command-Desk-main/, not the
+# plain $DEST name -- rename so PREPPER_HOST_PATH (written by install.sh)
+# and every doc's "cd ~/prepper-command-desk" instruction still point at
+# a stable path.
+mv "$(dirname "$DEST")/Prepper-Command-Desk-main" "$DEST"
 
 echo ""
-echo "Handing off to Citadel's own installer ($DEST/install.sh) ..."
+echo "Handing off to Prepper Command Desk's own installer ($DEST/install.sh) ..."
 echo ""
 cd "$DEST"
 chmod +x install.sh

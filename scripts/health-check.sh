@@ -16,8 +16,8 @@
 
 set -euo pipefail
 
-CITADEL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-STATUS_FILE="$CITADEL_DIR/appdata/health-check-status.json"
+PREPPER_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+STATUS_FILE="$PREPPER_DIR/appdata/health-check-status.json"
 LOG_TAG="citadel-health-check"
 
 log() { echo "[$LOG_TAG] $(date -u +%Y-%m-%dT%H:%M:%SZ) $*"; }

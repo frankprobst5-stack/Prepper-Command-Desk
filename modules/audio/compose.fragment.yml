@@ -24,7 +24,7 @@ services:
     # at every restart; the one-time model download below is unchanged
     # (legitimate first-run data provisioning, not a dependency install).
     build: ../../appdata/whisper
-    container_name: citadel-whisper
+    container_name: prepper-whisper
     profiles: ["audio"]
     command: >
       sh -c "mkdir -p /models &&
@@ -40,5 +40,5 @@ services:
     # an active transcription without being unbounded.
     mem_limit: 768m
     networks:
-      - citadel-net
+      - prepper-net
     restart: unless-stopped

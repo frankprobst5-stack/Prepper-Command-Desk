@@ -14,7 +14,7 @@ import time
 from paths import DATA_DIR
 
 DB_FILE = DATA_DIR / "interactivity.db"
-REDIS_URL = os.environ.get("REDIS_URL", "redis://citadel-cloud9-redis:6379/0")
+REDIS_URL = os.environ.get("REDIS_URL", "redis://prepper-cloud9-redis:6379/0")
 REDIS_STREAM = "cloud9:events"
 
 _redis_client = None

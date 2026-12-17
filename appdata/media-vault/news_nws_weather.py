@@ -5,13 +5,13 @@ news_nws_alerts.py -- no API key, no signup, a real US government data
 source, consistent with this feature's other NWS integrations.
 
 Three real calls, chained (NWS's own API shape, confirmed live against
-Citadel's own real station coordinates, not assumed from docs alone):
+Prepper Command Desk's own real station coordinates, not assumed from docs alone):
   1. /points/{lat},{lon} -> properties.forecast (forecast URL) and
      properties.observationStations (a URL to the list of nearby
      stations, nearest first).
   2. GET that observationStations URL -> features[0].properties
      .stationIdentifier is the nearest station's real code (e.g.
-     "KCDS" for Childress, TX, nearest to Citadel's own coordinates).
+     "KCDS" for Childress, TX, nearest to Prepper Command Desk's own coordinates).
   3. /stations/{stationId}/observations/latest -> real current
      conditions (temperature, description, wind, humidity).
      /gridpoints/.../forecast (the URL from step 1) -> periods[], each
@@ -26,7 +26,7 @@ import json
 
 import requests
 
-_NWS_HEADERS = {"User-Agent": "CitadelNewsArchive/1.0 (self-hosted, github.com/frankprobst5-stack/Project-Citadel)"}
+_NWS_HEADERS = {"User-Agent": "PrepperNewsArchive/1.0 (self-hosted, github.com/frankprobst5-stack/Prepper-Command-Desk)"}
 
 
 def _resolve_station_info(lat, lon, timeout=10):

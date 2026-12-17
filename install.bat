@@ -4,7 +4,7 @@ setlocal enabledelayedexpansion
 cd /d "%~dp0"
 
 echo ============================================================
-echo  PROJECT CITADEL - Installer (Windows)
+echo  PREPPER COMMAND DESK - Installer (Windows)
 echo ============================================================
 
 where docker >nul 2>nul
@@ -45,8 +45,8 @@ if not exist .env (
     echo Created .env from the template ^(edit it later if you want to change ports^).
 )
 
-REM CITADEL_HOST_PATH: same purpose as install.sh's (see that file's own
-REM comment) -- the real absolute path Citadel lives at, needed by
+REM PREPPER_HOST_PATH: same purpose as install.sh's (see that file's own
+REM comment) -- the real absolute path Prepper Command Desk lives at, needed by
 REM vault-api's "one-click apply" module toggle in Settings. Always
 REM rewritten, not just on a fresh install, so a moved install folder
 REM never leaves a stale path behind.
@@ -55,46 +55,46 @@ REM Real bug, confirmed 2026-09-16 by an actual Windows tester's fresh
 REM install (Mark, N2UGA -- this exact risk was flagged as untested
 REM speculation right here before his report came in, now confirmed,
 REM not hypothetical): %CD% on Windows returns a backslash path with a
-REM drive letter, e.g. C:\Users\name\citadel. Used directly in
-REM docker-compose.yml's `${CITADEL_HOST_PATH}:${CITADEL_HOST_PATH}`
+REM drive letter, e.g. C:\Users\name\prepper-command-desk. Used directly in
+REM docker-compose.yml's `${PREPPER_HOST_PATH}:${PREPPER_HOST_PATH}`
 REM bind mount, Compose splits that whole string on `:` expecting
 REM HOST:CONTAINER[:MODE] -- a raw backslash Windows path contains its
 REM own drive-letter colon AND backslashes Compose doesn't parse as
 REM path separators, so the split produces more pieces than expected:
 REM real error was "mount denied: the source path ... too many
 REM colons". Fix converts to Docker Desktop's real WSL2-style path
-REM (/c/Users/name/citadel, lowercase drive letter, no colon) --
+REM (/c/Users/name/prepper-command-desk, lowercase drive letter, no colon) --
 REM **this exact format is what Mark's own real fresh install
 REM confirmed working**, all 11 containers started, not just a format
 REM that looks plausible from documentation. (An alternative format,
-REM C:/Users/name/citadel with the colon kept, is sometimes cited too,
+REM C:/Users/name/prepper-command-desk with the colon kept, is sometimes cited too,
 REM but wasn't the one actually verified working here -- going with
 REM the tester-confirmed format over an untested one.)
-set "CITADEL_HOST_PATH=%CD%"
-if "!CITADEL_HOST_PATH:~1,1!"==":" (
-    set "drive=!CITADEL_HOST_PATH:~0,1!"
-    set "rest=!CITADEL_HOST_PATH:~2!"
+set "PREPPER_HOST_PATH=%CD%"
+if "!PREPPER_HOST_PATH:~1,1!"==":" (
+    set "drive=!PREPPER_HOST_PATH:~0,1!"
+    set "rest=!PREPPER_HOST_PATH:~2!"
     set "rest=!rest:\=/!"
     set "chars=ABCDEFGHIJKLMNOPQRSTUVWXYZ"
     set "charslc=abcdefghijklmnopqrstuvwxyz"
     for /l %%i in (0,1,25) do (
         if "!drive!"=="!chars:~%%i,1!" set "drive=!charslc:~%%i,1!"
     )
-    set "CITADEL_HOST_PATH=/!drive!!rest!"
+    set "PREPPER_HOST_PATH=/!drive!!rest!"
 ) else (
     REM Not a plain drive-letter path (e.g. a UNC path) -- no established
     REM real conversion for that case here, so just avoid backslashes
     REM rather than leaving them entirely unhandled.
-    set "CITADEL_HOST_PATH=!CITADEL_HOST_PATH:\=/!"
+    set "PREPPER_HOST_PATH=!PREPPER_HOST_PATH:\=/!"
 )
-findstr /b /c:"CITADEL_HOST_PATH=" .env >nul 2>nul
+findstr /b /c:"PREPPER_HOST_PATH=" .env >nul 2>nul
 if errorlevel 1 (
-    >>.env echo CITADEL_HOST_PATH=%CITADEL_HOST_PATH%
+    >>.env echo PREPPER_HOST_PATH=%PREPPER_HOST_PATH%
 ) else (
     for /f "delims=" %%i in (.env) do (
         set "line=%%i"
-        if "!line:~0,18!"=="CITADEL_HOST_PATH=" (
-            >>.env.tmp echo CITADEL_HOST_PATH=%CITADEL_HOST_PATH%
+        if "!line:~0,18!"=="PREPPER_HOST_PATH=" (
+            >>.env.tmp echo PREPPER_HOST_PATH=%PREPPER_HOST_PATH%
         ) else (
             >>.env.tmp echo(!line!
         )
@@ -107,7 +107,7 @@ REM tester's own audit -- see app.py's own comment for the full story):
 REM vault-api's API had zero authentication, and with the host's
 REM docker.sock mounted into that container, an unauthenticated request
 REM could get root-equivalent control of the host. Generated ONCE
-REM (unlike CITADEL_HOST_PATH above, which is always rewritten) -- an
+REM (unlike PREPPER_HOST_PATH above, which is always rewritten) -- an
 REM existing install's token must never change under it, or every
 REM browser tab still holding the old one in vault-token.json starts
 REM failing until reloaded. PowerShell's RandomNumberGenerator is real
@@ -171,7 +171,7 @@ if errorlevel 1 (
             echo -- AI/Education modules selected, no remote host configured --
             echo    running Ollama locally ^(added the 'ollama-local' profile^).
         ) else (
-            echo -- OLLAMA_REMOTE_HOST is set ^(%OLLAMA_REMOTE%^) -- Citadel's own
+            echo -- OLLAMA_REMOTE_HOST is set ^(%OLLAMA_REMOTE%^) -- Prepper Command Desk's own
             echo    local Ollama container will NOT start; AI/Education will use
             echo    the remote one instead.
         )
@@ -227,7 +227,7 @@ REM (see modules\knowledge\compose.fragment.yml's `--library
 REM library.xml`), and on a fresh install that file doesn't exist at
 REM all -- not empty of books, genuinely missing -- so kiwix-serve
 REM errors on startup and `restart: unless-stopped` crash-loops it
-REM forever. Citadel deliberately doesn't ship any .zim content itself
+REM forever. Prepper Command Desk deliberately doesn't ship any .zim content itself
 REM (real offline archives are often multi-GB and choosing what to
 REM download is meant to be the operator's own call) -- but it should
 REM still start cleanly with zero books instead of crash-looping.
@@ -251,12 +251,12 @@ REM big for a normal git repo. With no download step, every fresh clone
 REM got an empty tiles\ folder and the map 404'd for every single new
 REM install, not just these two. Fetches from a real GitHub Release
 REM (map-data-v1) instead of bundling it in git. Non-fatal on failure --
-REM Citadel itself, and every other module, works fine with no map data;
+REM Prepper Command Desk itself, and every other module, works fine with no map data;
 REM the Tactical Map alone just stays down and says so, the same as any
 REM other degraded-but-honest feature in this project. curl.exe and
 REM tar.exe both ship built into Windows 10 (1803+) and Windows 11, same
 REM baseline this script already assumes by requiring Docker Desktop.
-set "MAP_DATA_BASE=https://github.com/frankprobst5-stack/Project-Citadel/releases/download/map-data-v1"
+set "MAP_DATA_BASE=https://github.com/frankprobst5-stack/Prepper-Command-Desk/releases/download/map-data-v1"
 if not exist appdata\cockpit\tiles mkdir appdata\cockpit\tiles
 
 if not exist appdata\cockpit\tiles\comms_base.pmtiles (
@@ -290,13 +290,13 @@ if errorlevel 1 (
     del /q "%TEMP%\terrain_default.tar.gz" 2>nul
 )
 
-echo Starting Citadel - this pulls a handful of container images the first
+echo Starting Prepper Command Desk - this pulls a handful of container images the first
 echo time, so it may take a few minutes...
 
 REM Real bug, confirmed 2026-09-16 by an actual Windows tester's fresh
-REM install (Mark, N2UGA): this used to print the "Citadel is up"
+REM install (Mark, N2UGA): this used to print the "Prepper Command Desk is up"
 REM success banner unconditionally -- on his machine the
-REM CITADEL_HOST_PATH mount error above meant containers were only
+REM PREPPER_HOST_PATH mount error above meant containers were only
 REM *created*, never running, while the installer still claimed
 REM success and pointed him at a dashboard that wasn't actually up.
 REM
@@ -312,7 +312,7 @@ REM every run, not just on first install.
 docker compose up -d --build
 if errorlevel 1 (
     echo ============================================================
-    echo  docker compose up -d failed -- Citadel is NOT running.
+    echo  docker compose up -d failed -- Prepper Command Desk is NOT running.
     echo  Scroll up for the real error from Docker, fix it, then run
     echo  this script again ^(or just "docker compose up -d" by hand^).
     echo ============================================================
@@ -321,7 +321,7 @@ if errorlevel 1 (
 )
 
 echo ============================================================
-echo  Citadel is up. Open your dashboard at:
+echo  Prepper Command Desk is up. Open your dashboard at:
 echo    http://localhost:8085
 echo ============================================================
 pause

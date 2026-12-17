@@ -16,8 +16,8 @@ HEADERS = {"User-Agent": "Cloud9 Weather Labs (kids learning dashboard)"}
 # alerts client (news_nws_alerts.py, exposed at /api/news/active-alerts)
 # instead of writing a second fetcher -- see CARD_REDESIGN_PLAN.md's
 # "Real reuse found" note. Same `${VAR:-default}` container-name pattern
-# ai.py already uses for citadel-ollama.
-VAULT_API_BASE_URL = os.environ.get("VAULT_API_BASE_URL", "http://citadel-vault-brain:5000")
+# ai.py already uses for prepper-ollama.
+VAULT_API_BASE_URL = os.environ.get("VAULT_API_BASE_URL", "http://prepper-vault-brain:5000")
 # Real fix for a live-reported vulnerability (2026-09-21) -- vault-api
 # now requires this on every request (see its own app.py comment for the
 # full story). Empty when unset rather than a made-up default, matching

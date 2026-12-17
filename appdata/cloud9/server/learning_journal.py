@@ -18,7 +18,7 @@ from urllib.parse import quote
 
 import requests
 
-FLATNOTES_BASE_URL = os.environ.get("FLATNOTES_BASE_URL", "http://citadel-flatnotes:8080")
+FLATNOTES_BASE_URL = os.environ.get("FLATNOTES_BASE_URL", "http://prepper-flatnotes:8080")
 HEADERS = {"User-Agent": "Cloud9 Learning Journal (kids learning dashboard)"}
 JOURNAL_TAG = "cloud9-learning-journal"
 

@@ -2,7 +2,7 @@ services:
   # Layer 4: The Offline Knowledge Matrix
   kiwix:
     image: ghcr.io/kiwix/kiwix-serve:latest
-    container_name: citadel-kiwix
+    container_name: prepper-kiwix
     profiles: ["knowledge"]
     ports:
       - 8095:8080
@@ -16,5 +16,5 @@ services:
     # covers real serving overhead for typical concurrent LAN use.
     mem_limit: 512m
     networks:
-      - citadel-net
+      - prepper-net
     restart: unless-stopped

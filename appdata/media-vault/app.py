@@ -47,7 +47,7 @@ import wiki
 app = Flask(__name__)
 app.url_map.strict_slashes = False
 
-DB_PATH = "/app/citadel.db"
+DB_PATH = "/app/prepper.db"
 # Baneward's own live database, read-only bind mount (docker-compose.yml's
 # vault-api volumes) -- queried directly, never copied/synced, so this is
 # always exactly as current as whatever Baneward itself last wrote. Real,
@@ -1136,21 +1136,21 @@ def upload_media(kind, category):
 # has the full reasoning), deliberately NOT nested under /app, since
 # /app is itself a bind mount of this exact appdata/media-vault
 # directory.
-CITADEL_APPDATA_ROOT = "/citadel-appdata"
-CITADEL_ENV_PATH = "/citadel-appdata-env"
+PREPPER_APPDATA_ROOT = "/citadel-appdata"
+PREPPER_ENV_PATH = "/citadel-appdata-env"
 BACKUP_DIR = "/citadel-backups"
 RESTORE_STAGING_DIR = "/citadel-restore-staging"
 
-# citadel.db and notes-data are the only real user data actually inside
+# prepper.db and notes-data are the only real user data actually inside
 # appdata/media-vault (everything else there is source code, or the
 # already-excluded video/audio/PDF library) -- addressed here through
 # vault-api's OWN existing /app mount (safe: a single file replace and a
 # single purpose-built directory replace, neither of which is the
-# process's own working directory), never through CITADEL_APPDATA_ROOT's
+# process's own working directory), never through PREPPER_APPDATA_ROOT's
 # generic walk. See backup.py's module docstring for why that distinction
 # is load-bearing, not stylistic.
 BACKUP_EXTRA_PATHS = {
-    "appdata/media-vault/citadel.db": "/app/citadel.db",
+    "appdata/media-vault/prepper.db": "/app/prepper.db",
     "appdata/media-vault/notes-data": "/app/notes-data",
 }
 
@@ -1158,7 +1158,7 @@ BACKUP_EXTRA_PATHS = {
 @app.route('/api/backup/create', methods=['POST'])
 def api_create_backup():
     filename, _, size = backup_module.create_backup(
-        CITADEL_APPDATA_ROOT, CITADEL_ENV_PATH, BACKUP_DIR, extra_paths=BACKUP_EXTRA_PATHS,
+        PREPPER_APPDATA_ROOT, PREPPER_ENV_PATH, BACKUP_DIR, extra_paths=BACKUP_EXTRA_PATHS,
     )
     return jsonify({"status": "success", "filename": filename, "size_bytes": size})
 
@@ -1194,7 +1194,7 @@ def api_restore_backup():
     without touching anything) any archive backup_module.restore_backup
     flags as containing a path-traversal entry."""
     try:
-        backup_module.create_backup(CITADEL_APPDATA_ROOT, CITADEL_ENV_PATH, BACKUP_DIR,
+        backup_module.create_backup(PREPPER_APPDATA_ROOT, PREPPER_ENV_PATH, BACKUP_DIR,
                                      extra_paths=BACKUP_EXTRA_PATHS, timestamp=None)
     except Exception as e:
         return jsonify({"status": "error", "detail": f"safety snapshot failed, aborting restore: {e}"}), 500
@@ -1217,7 +1217,7 @@ def api_restore_backup():
             return jsonify({"status": "error", "detail": "backup not found"}), 404
 
     try:
-        backup_module.restore_backup(archive_path, CITADEL_APPDATA_ROOT, CITADEL_ENV_PATH, RESTORE_STAGING_DIR,
+        backup_module.restore_backup(archive_path, PREPPER_APPDATA_ROOT, PREPPER_ENV_PATH, RESTORE_STAGING_DIR,
                                       extra_paths=BACKUP_EXTRA_PATHS, chown_to=(1000, 1000))
         return jsonify({
             "status": "success",
@@ -1239,14 +1239,14 @@ def api_restore_backup():
 # Module system (Settings > Modules), added 2026-09-14 -- see
 # modules_manager.py's own module docstring for the real design and the
 # Docker-outside-of-Docker mechanics apply_compose() depends on.
-CITADEL_MODULES_ROOT = "/citadel-modules-rw"
-CITADEL_COMPOSE_PATH = "/citadel-compose-file"
-CITADEL_HOST_PATH = os.environ.get("CITADEL_HOST_PATH", "")
+PREPPER_MODULES_ROOT = "/citadel-modules-rw"
+PREPPER_COMPOSE_PATH = "/citadel-compose-file"
+PREPPER_HOST_PATH = os.environ.get("PREPPER_HOST_PATH", "")
 
 
 @app.route('/api/modules', methods=['GET'])
 def api_list_modules():
-    return jsonify(modules_manager.list_modules(CITADEL_MODULES_ROOT, CITADEL_ENV_PATH))
+    return jsonify(modules_manager.list_modules(PREPPER_MODULES_ROOT, PREPPER_ENV_PATH))
 
 
 @app.route('/api/modules/apply', methods=['POST'])
@@ -1268,20 +1268,20 @@ def api_apply_modules():
     brief cockpit blip and re-poll GET /api/modules a few seconds later
     to confirm the new state actually took. A background failure has no
     request left to report to -- logged to stdout (`docker logs
-    citadel-vault-brain`) instead of swallowed."""
+    prepper-vault-brain`) instead of swallowed."""
     data = request.get_json(silent=True) or {}
     profiles = data.get("profiles")
     if not isinstance(profiles, list) or not all(isinstance(p, str) for p in profiles):
         return jsonify({"status": "error", "detail": "expected {\"profiles\": [list of strings]}"}), 400
 
     new_profiles = set(profiles)
-    old_profiles = modules_manager.get_enabled_profiles(CITADEL_ENV_PATH)
+    old_profiles = modules_manager.get_enabled_profiles(PREPPER_ENV_PATH)
     disabled_profiles = old_profiles - new_profiles
-    modules_manager.set_enabled_profiles(CITADEL_ENV_PATH, new_profiles)
+    modules_manager.set_enabled_profiles(PREPPER_ENV_PATH, new_profiles)
 
     def _apply_in_background():
         try:
-            modules_manager.apply_compose(CITADEL_HOST_PATH, CITADEL_MODULES_ROOT, disabled_profiles)
+            modules_manager.apply_compose(PREPPER_HOST_PATH, PREPPER_MODULES_ROOT, disabled_profiles)
         except RuntimeError as e:
             print(f"[modules] background apply_compose failed: {e}", flush=True)
 
@@ -1312,10 +1312,10 @@ def api_install_module():
     if not is_safe_filename(filename) or not filename.endswith('.zip'):
         return jsonify({"status": "error", "detail": "expected a .zip file"}), 400
 
-    tmp_path = os.path.join(CITADEL_MODULES_ROOT, f"_upload_{filename}")
+    tmp_path = os.path.join(PREPPER_MODULES_ROOT, f"_upload_{filename}")
     upload.save(tmp_path)
     try:
-        module_name = modules_manager.install_module_zip(tmp_path, CITADEL_MODULES_ROOT)
+        module_name = modules_manager.install_module_zip(tmp_path, PREPPER_MODULES_ROOT)
     except modules_manager.UnsafeModuleArchiveError as e:
         return jsonify({"status": "error", "detail": str(e)}), 400
     finally:
@@ -1323,7 +1323,7 @@ def api_install_module():
             os.remove(tmp_path)
 
     try:
-        modules_manager.sync_compose_include(CITADEL_COMPOSE_PATH, CITADEL_MODULES_ROOT)
+        modules_manager.sync_compose_include(PREPPER_COMPOSE_PATH, PREPPER_MODULES_ROOT)
     except RuntimeError as e:
         return jsonify({
             "status": "partial",
@@ -1332,7 +1332,7 @@ def api_install_module():
         }), 500
 
     try:
-        modules_manager.apply_compose(CITADEL_HOST_PATH, CITADEL_MODULES_ROOT)
+        modules_manager.apply_compose(PREPPER_HOST_PATH, PREPPER_MODULES_ROOT)
     except RuntimeError as e:
         return jsonify({
             "status": "partial",

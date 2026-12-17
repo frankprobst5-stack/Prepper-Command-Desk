@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CITADEL // TACTICAL MAP</title>
-    <link rel="icon" type="image/svg+xml" href="citadel-favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="prepper-favicon.svg">
     <script src="vault-auth.js"></script>
     <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
     <style>
@@ -548,12 +548,12 @@
             const stamp = new Date().toISOString().replace(/[:.]/g, '-');
             if (format === 'gpx') {
                 const wpts = pins.map(p => `  <wpt lat="${p.lat}" lon="${p.lon}"><name>${escapeXml(p.label)}</name></wpt>`).join('\n');
-                downloadTextFile(`citadel-map-pins-${stamp}.gpx`,
+                downloadTextFile(`prepper-map-pins-${stamp}.gpx`,
                     `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Project Citadel Tactical Map" xmlns="http://www.topografix.com/GPX/1/1">\n${wpts}\n</gpx>\n`,
                     'application/gpx+xml');
             } else {
                 const placemarks = pins.map(p => `    <Placemark><name>${escapeXml(p.label)}</name><Point><coordinates>${p.lon},${p.lat},0</coordinates></Point></Placemark>`).join('\n');
-                downloadTextFile(`citadel-map-pins-${stamp}.kml`,
+                downloadTextFile(`prepper-map-pins-${stamp}.kml`,
                     `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2">\n  <Document>\n${placemarks}\n  </Document>\n</kml>\n`,
                     'application/vnd.google-earth.kml+xml');
             }

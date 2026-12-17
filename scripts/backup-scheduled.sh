@@ -11,16 +11,16 @@
 # backup logic (backup.py's create_backup(), exposed as POST
 # /api/backup/create) rather than a second implementation — this script
 # only triggers that real endpoint and, if configured, mirrors the result.
-# Runs via a systemd timer (see citadel-backup.timer/.service below), not
+# Runs via a systemd timer (see prepper-backup.timer/.service below), not
 # cron — this project's own convention elsewhere (Undercroft's boot-console
 # unit, its update-check timer) already prefers systemd units for anything
 # host-level, one less scheduling mechanism to reason about.
 
 set -euo pipefail
 
-CITADEL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-ENV_FILE="$CITADEL_DIR/.env"
-LOG_TAG="citadel-backup"
+PREPPER_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ENV_FILE="$PREPPER_DIR/.env"
+LOG_TAG="prepper-backup"
 
 log() { echo "[$LOG_TAG] $(date -u +%Y-%m-%dT%H:%M:%SZ) $*"; }
 
@@ -56,8 +56,8 @@ if [[ -n "$MIRROR_PATH" ]]; then
     elif ! command -v rsync >/dev/null 2>&1; then
         log "WARNING: rsync not installed on the host — skipping mirror. Install it (apt install rsync) to enable off-machine mirroring."
     else
-        log "Mirroring $CITADEL_DIR/backups/ to $MIRROR_PATH"
-        rsync -a --delete "$CITADEL_DIR/backups/" "$MIRROR_PATH/"
+        log "Mirroring $PREPPER_DIR/backups/ to $MIRROR_PATH"
+        rsync -a --delete "$PREPPER_DIR/backups/" "$MIRROR_PATH/"
         log "Mirror complete."
     fi
 else

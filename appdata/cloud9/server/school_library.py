@@ -34,7 +34,7 @@ import requests
 
 from paths import DATA_DIR
 
-KOLIBRI_BASE_URL = os.environ.get("KOLIBRI_BASE_URL", "http://citadel-kolibri:8080")
+KOLIBRI_BASE_URL = os.environ.get("KOLIBRI_BASE_URL", "http://prepper-kolibri:8080")
 # Browser-facing, not container-to-container -- the school library page
 # opens this from the child's own browser, not from inside another
 # container, so it needs the host-facing port.

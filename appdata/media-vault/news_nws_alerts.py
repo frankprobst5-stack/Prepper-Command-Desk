@@ -17,7 +17,7 @@ import json
 
 import requests
 
-_NWS_HEADERS = {"User-Agent": "CitadelNewsArchive/1.0 (self-hosted, github.com/frankprobst5-stack/Project-Citadel)"}
+_NWS_HEADERS = {"User-Agent": "PrepperNewsArchive/1.0 (self-hosted, github.com/frankprobst5-stack/Prepper-Command-Desk)"}
 
 
 def fetch_active_alerts(lat, lon, timeout=15):

@@ -5,7 +5,7 @@
     <script src="vault-auth.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CITADEL // OFF-GRID AI CORE</title>
-    <link rel="icon" type="image/svg+xml" href="citadel-favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="prepper-favicon.svg">
     <style>
         :root {
             /* Citadel Ecosystem brand palette, adopted 2026-09-18 -- see index.html */
@@ -69,7 +69,7 @@
             const aiMessageDiv = appendMessage('THINKING...', 'ai-msg');
 
             try {
-                // Relative path through nginx's own proxy_pass to citadel-ollama:11434 —
+                // Relative path through nginx's own proxy_pass to prepper-ollama:11434 —
                 // not a hardcoded host port, which only worked if OLLAMA_PORT in .env
                 // happened to be left at 11434 instead of the documented default (11500).
                 const response = await fetch('/api/chat', {

@@ -237,14 +237,14 @@ def apply_compose(project_dir, modules_root, disabled_profiles=()):
     legitimately need to recreate on every real toggle)."""
     if not project_dir:
         raise RuntimeError(
-            "CITADEL_HOST_PATH isn't set -- re-run install.sh (it writes this "
+            "PREPPER_HOST_PATH isn't set -- re-run install.sh (it writes this "
             "automatically), or set it by hand in .env to the real absolute "
             "path Citadel is installed at on this machine, then restart "
             "vault-api (`docker compose up -d vault-api`) once to pick it up."
         )
     if not os.path.isfile(os.path.join(project_dir, "docker-compose.yml")):
         raise RuntimeError(
-            f"CITADEL_HOST_PATH is set to {project_dir!r}, but no "
+            f"PREPPER_HOST_PATH is set to {project_dir!r}, but no "
             "docker-compose.yml was found there from inside this container -- "
             "it must be mounted at the identical path on the host and in "
             "vault-api's own container for this to work. See docker-compose.yml's "

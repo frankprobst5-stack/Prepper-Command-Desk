@@ -2,7 +2,7 @@ services:
   # Layer 2: The Core Offline AI Engine
   ollama:
     image: ollama/ollama:latest
-    container_name: citadel-ollama
+    container_name: prepper-ollama
     # Real own profile, "ollama-local" -- NOT "ai"/"education" directly,
     # since 2026-09-16's remote-Ollama-host support (ROADMAP.md v2
     # backlog). install.sh adds "ollama-local" to COMPOSE_PROFILES
@@ -32,13 +32,13 @@ services:
     # raise this number to match.
     mem_limit: 4096m
     networks:
-      - citadel-net
+      - prepper-net
     restart: unless-stopped
 
   # Layer 3: The Multi-User AI Web Interface
   open-webui:
     image: ghcr.io/open-webui/open-webui:main
-    container_name: citadel-webui
+    container_name: prepper-webui
     profiles: ["ai"]
     ports:
       - 8090:8080
@@ -48,7 +48,7 @@ services:
       # Real `${VAR:-default}` Compose substitution, added 2026-09-16 for
       # remote-Ollama-host support -- defaults to the local container's
       # own hostname exactly as before if OLLAMA_REMOTE_HOST isn't set.
-      - OLLAMA_BASE_URL=http://${OLLAMA_REMOTE_HOST:-citadel-ollama}:11434
+      - OLLAMA_BASE_URL=http://${OLLAMA_REMOTE_HOST:-prepper-ollama}:11434
     # Real memory cap, added 2026-09-14, raised 2026-11-10 -- the
     # original 512m was already tight against this same comment's own
     # measured 700MB steady-state ceiling, and a real Undercroft Pocket
@@ -67,7 +67,7 @@ services:
     # philosophy `ollama`'s own mem_limit above already uses.
     mem_limit: 1536m
     networks:
-      - citadel-net
+      - prepper-net
     # depends_on: [ollama] removed 2026-09-16 -- ollama now lives in its
     # own "ollama-local" profile (see its own comment above), and a
     # depends_on crossing an inactive profile is a hard Compose error,

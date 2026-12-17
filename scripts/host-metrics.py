@@ -29,8 +29,8 @@ import time
 
 import psutil
 
-CITADEL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-STATE_DIR = os.path.join(CITADEL_DIR, "appdata", "media-vault", "host-metrics")
+PREPPER_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STATE_DIR = os.path.join(PREPPER_DIR, "appdata", "media-vault", "host-metrics")
 STATE_PATH = os.path.join(STATE_DIR, "metrics_state.json")
 LOOP_SECONDS = 5
 

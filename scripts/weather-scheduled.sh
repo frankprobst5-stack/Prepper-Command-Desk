@@ -7,8 +7,8 @@
 
 set -euo pipefail
 
-CITADEL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-ENV_FILE="$CITADEL_DIR/.env"
+PREPPER_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ENV_FILE="$PREPPER_DIR/.env"
 LOG_TAG="citadel-weather"
 
 log() { echo "[$LOG_TAG] $(date -u +%Y-%m-%dT%H:%M:%SZ) $*"; }

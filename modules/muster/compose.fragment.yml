@@ -8,7 +8,7 @@ services:
   muster-bridge:
     build:
       context: ../../appdata/muster-bridge
-    container_name: citadel-muster-bridge
+    container_name: prepper-muster-bridge
     profiles: ["muster"]
     environment:
       # Real, required operator configuration -- there is no default
@@ -33,5 +33,5 @@ services:
     # connection at a time, 128m is generous headroom.
     mem_limit: 128m
     networks:
-      - citadel-net
+      - prepper-net
     restart: unless-stopped

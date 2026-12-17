@@ -18,7 +18,7 @@ services:
   # ROADMAP.md).
   scanner:
     image: robotastic/trunk-recorder:latest
-    container_name: citadel-scanner
+    container_name: prepper-scanner
     profiles: ["hardware"]
     devices:
       - /dev/bus/usb
@@ -33,7 +33,7 @@ services:
     # 1024m covers real multi-channel trunked decode.
     mem_limit: 1024m
     networks:
-      - citadel-net
+      - prepper-net
     restart: unless-stopped
 
   # The bridge that turns trunk-recorder's real statusServer websocket
@@ -54,7 +54,7 @@ services:
     build:
       context: ../../appdata/media-vault
       dockerfile: Dockerfile.scanner-bridge
-    container_name: citadel-scanner-bridge
+    container_name: prepper-scanner-bridge
     profiles: ["hardware"]
     command: python3 scanner_bridge.py
     environment:
@@ -70,7 +70,7 @@ services:
     # real buffering -- 128m is generous headroom.
     mem_limit: 128m
     networks:
-      - citadel-net
+      - prepper-net
     restart: unless-stopped
 
   # Project Intercept -- passive 433MHz ISM-band signal viewer (weather
@@ -88,7 +88,7 @@ services:
   # (below) reads from.
   intercept:
     image: hertzg/rtl_433:latest
-    container_name: citadel-intercept
+    container_name: prepper-intercept
     profiles: ["hardware"]
     devices:
       - /dev/bus/usb
@@ -104,7 +104,7 @@ services:
     # no large buffering -- 256m is generous headroom.
     mem_limit: 256m
     networks:
-      - citadel-net
+      - prepper-net
     restart: unless-stopped
 
   # Real Python stdlib HTTP server (intercept_backend.py, unchanged in
@@ -114,7 +114,7 @@ services:
   # point running this without the decoder that feeds it.
   intercept-backend:
     image: python:3.10-alpine
-    container_name: citadel-intercept-backend
+    container_name: prepper-intercept-backend
     profiles: ["hardware"]
     environment:
       - LEDGER_FILE=/app/intercept-out/airwaves_ledger.json
@@ -128,7 +128,7 @@ services:
     # the last 25 lines of a JSON file -- 128m is generous headroom.
     mem_limit: 128m
     networks:
-      - citadel-net
+      - prepper-net
     restart: unless-stopped
     depends_on:
       - intercept

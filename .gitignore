@@ -41,7 +41,7 @@ appdata/media-vault/mp3s/
 appdata/media-vault/pdfs/
 appdata/media-vault/images/
 appdata/media-vault/notes-data/
-appdata/media-vault/citadel.db
+appdata/media-vault/prepper.db
 
 # Mealie's real data: the household's actual recipes/photos, a user
 # profile picture, and Mealie's own auth session secrets (.secret,

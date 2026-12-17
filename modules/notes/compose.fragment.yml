@@ -2,7 +2,7 @@ services:
   # Layer 5: The Portable Flat Notes Logging Engine
   flatnotes:
     image: dullage/flatnotes:latest
-    container_name: citadel-flatnotes
+    container_name: prepper-flatnotes
     profiles: ["notes"]
     ports:
       - 8098:8080
@@ -15,5 +15,5 @@ services:
     # app -- measured under 10MB in real use; 128m is generous headroom.
     mem_limit: 128m
     networks:
-      - citadel-net
+      - prepper-net
     restart: unless-stopped

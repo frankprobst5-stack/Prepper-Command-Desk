@@ -20,7 +20,7 @@ services:
     build:
       context: ../../appdata/project-vigil
       dockerfile: Dockerfile.vigil
-    container_name: citadel-vigil
+    container_name: prepper-vigil
     profiles: ["vigil"]
     volumes:
       - ../../appdata/project-vigil:/app
@@ -36,5 +36,5 @@ services:
     # measure against.
     mem_limit: 384m
     networks:
-      - citadel-net
+      - prepper-net
     restart: unless-stopped

@@ -187,19 +187,19 @@ lets you turn any of this off later without reinstalling.
 
 Open a terminal and paste:
 ```bash
-curl -fsSL https://raw.githubusercontent.com/frankprobst5-stack/Prepper-Command-Desk/main/get-citadel.sh | bash
+curl -fsSL https://raw.githubusercontent.com/frankprobst5-stack/Prepper-Command-Desk/main/get-prepper.sh | bash
 ```
 This downloads the repo to `~/citadel` and hands off straight to the real
 installer below (same script, same module picker) — no manual zip/extract
-step. Prefer to read a script before running it? `get-citadel.sh` is short
+step. Prefer to read a script before running it? `get-prepper.sh` is short
 and does exactly one job (download + extract + run `install.sh`); open
-[get-citadel.sh](get-citadel.sh) first, or just follow the manual steps
+[get-prepper.sh](get-prepper.sh) first, or just follow the manual steps
 below instead — both end up in the exact same place.
 
 ### One-line install (Windows, PowerShell)
 
 ```powershell
-irm https://raw.githubusercontent.com/frankprobst5-stack/Prepper-Command-Desk/main/get-citadel.ps1 | iex
+irm https://raw.githubusercontent.com/frankprobst5-stack/Prepper-Command-Desk/main/get-prepper.ps1 | iex
 ```
 Same idea — downloads to `%USERPROFILE%\citadel` and hands off to `install.bat`.
 
@@ -299,7 +299,7 @@ Click the **Homestead Logistics** module in the cockpit to manage:
 - Orchard and livestock records
 - Year-over-year botanical garden logs
 
-All data is stored locally in SQLite. Export/backup `appdata/media-vault/citadel.db` if needed.
+All data is stored locally in SQLite. Export/backup `appdata/media-vault/prepper.db` if needed.
 
 ### Smart Home Devices
 
@@ -460,7 +460,7 @@ A: Yes. From any device on your LAN, visit `http://<citadel-host-ip>:8085`. Smar
 A: Prepper Command Desk's Ollama container is mapped to port 11500 by default (not 11434) to avoid conflicts. You can adjust `OLLAMA_PORT` in `.env`.
 
 **Q: Can I export my logistics data?**  
-A: The SQLite database is stored at `appdata/media-vault/citadel.db`. Back it up anytime. Standard SQLite tools can read it.
+A: The SQLite database is stored at `appdata/media-vault/prepper.db`. Back it up anytime. Standard SQLite tools can read it.
 
 **Q: Is this meant to replace a commercial product like Project NOMAD?**  
 A: Yes — Prepper Command Desk was built explicitly as a free, self-hosted alternative. You own all your data; nothing is stored in the cloud.

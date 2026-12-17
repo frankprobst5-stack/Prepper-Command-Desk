@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CITADEL // CRYPTO VAULT</title>
-    <link rel="icon" type="image/svg+xml" href="citadel-favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="prepper-favicon.svg">
     <style>
         :root {
             /* Citadel Ecosystem brand palette, adopted 2026-09-18 -- see index.html */
@@ -390,12 +390,12 @@
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = 'citadel-password-vault.vault';
+                a.download = 'prepper-password-vault.vault';
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
                 URL.revokeObjectURL(url);
-                vaultStatus(`Saved ${vaultEntries.length} entr${vaultEntries.length === 1 ? 'y' : 'ies'} to citadel-password-vault.vault — keep this file AND your master password safe. Losing either means the entries can't be recovered; there is no backdoor.`, false);
+                vaultStatus(`Saved ${vaultEntries.length} entr${vaultEntries.length === 1 ? 'y' : 'ies'} to prepper-password-vault.vault — keep this file AND your master password safe. Losing either means the entries can't be recovered; there is no backdoor.`, false);
             } catch (e) {
                 vaultStatus('Save failed: ' + e.message, true);
             }

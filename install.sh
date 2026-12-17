@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# CITADEL — one-step installer for a fresh machine.
+# PREPPER COMMAND DESK — one-step installer for a fresh machine.
 set -e
 
 cd "$(dirname "$0")"
 
 echo "============================================================"
-echo " PROJECT CITADEL — Installer"
+echo " PREPPER COMMAND DESK — Installer"
 echo "============================================================"
 
 if ! command -v docker >/dev/null 2>&1; then
@@ -43,7 +43,7 @@ if [ ! -f .env ]; then
     echo "Created .env from the template (edit it later if you want to change ports)."
 fi
 
-# CITADEL_HOST_PATH: the real absolute path Citadel lives at on THIS
+# PREPPER_HOST_PATH: the real absolute path Prepper Command Desk lives at on THIS
 # machine, needed by vault-api's "one-click apply" module toggle
 # (Settings > Modules, ROADMAP.md Phase B follow-up) -- see
 # docker-compose.yml's own comment on vault-api's volumes and
@@ -53,11 +53,11 @@ fi
 # fresh install, unlike COMPOSE_PROFILES above) because a moved or
 # re-cloned install directory would otherwise leave a stale path behind
 # that only fails later, confusingly, inside apply_compose().
-CITADEL_HOST_PATH="$(pwd)"
-if grep -q "^CITADEL_HOST_PATH=" .env 2>/dev/null; then
-    sed -i "s#^CITADEL_HOST_PATH=.*#CITADEL_HOST_PATH=${CITADEL_HOST_PATH}#" .env
+PREPPER_HOST_PATH="$(pwd)"
+if grep -q "^PREPPER_HOST_PATH=" .env 2>/dev/null; then
+    sed -i "s#^PREPPER_HOST_PATH=.*#PREPPER_HOST_PATH=${PREPPER_HOST_PATH}#" .env
 else
-    echo "CITADEL_HOST_PATH=${CITADEL_HOST_PATH}" >> .env
+    echo "PREPPER_HOST_PATH=${PREPPER_HOST_PATH}" >> .env
 fi
 
 # Real fix for a live-reported vulnerability (2026-09-21, a real
@@ -65,7 +65,7 @@ fi
 # vault-api's API had zero authentication, and with the host's
 # docker.sock mounted into that container, an unauthenticated request
 # could get root-equivalent control of the host. Generated ONCE (unlike
-# CITADEL_HOST_PATH above, which is always rewritten) -- an existing
+# PREPPER_HOST_PATH above, which is always rewritten) -- an existing
 # install's token must never change under it, or every browser tab
 # still holding the old one in vault-token.json starts failing until
 # reloaded. `openssl` is virtually always present alongside Docker; a
@@ -132,7 +132,7 @@ if ! grep -q "^COMPOSE_PROFILES=" .env 2>/dev/null; then
             echo "-- Ollama/education modules selected, no remote host configured --"
             echo "   running Ollama locally (added the 'ollama-local' profile)."
         else
-            echo "-- OLLAMA_REMOTE_HOST is set ($OLLAMA_REMOTE) -- Citadel's own local"
+            echo "-- OLLAMA_REMOTE_HOST is set ($OLLAMA_REMOTE) -- Prepper Command Desk's own local"
             echo "   Ollama container will NOT start; Off-Grid AI/Home Education will"
             echo "   use the remote one instead."
         fi
@@ -212,7 +212,7 @@ mkdir -p appdata/mealie/data appdata/whisper-models appdata/cloud9/data appdata/
 # modules/knowledge/compose.fragment.yml's `--library library.xml`),
 # and on a fresh install that file doesn't exist at all -- not empty
 # of books, genuinely missing -- so kiwix-serve errors out on startup
-# and `restart: unless-stopped` just crash-loops it forever. Citadel
+# and `restart: unless-stopped` just crash-loops it forever. Prepper Command Desk
 # deliberately doesn't ship any .zim content itself (real offline
 # archives are often multi-GB and choosing what to download is meant
 # to be the operator's own call) -- but it should still start cleanly
@@ -236,11 +236,11 @@ mkdir -p backups
 # normal git repo. With no download step, every fresh clone got an empty
 # tiles/ folder and the map 404'd for every single new install, not just
 # these two. Fetches from a real GitHub Release (map-data-v1) instead of
-# bundling it in git. Non-fatal on failure -- Citadel itself, and every
+# bundling it in git. Non-fatal on failure -- Prepper Command Desk itself, and every
 # other module, works fine with no map data; the Tactical Map alone just
 # stays down and says so, the same as any other degraded-but-honest
 # feature in this project.
-MAP_DATA_BASE="https://github.com/frankprobst5-stack/Project-Citadel/releases/download/map-data-v1"
+MAP_DATA_BASE="https://github.com/frankprobst5-stack/Prepper-Command-Desk/releases/download/map-data-v1"
 mkdir -p appdata/cockpit/tiles
 
 if [ ! -f appdata/cockpit/tiles/comms_base.pmtiles ]; then
@@ -271,12 +271,12 @@ if [ ! -d appdata/cockpit/tiles/terrain ] || [ -z "$(ls -A appdata/cockpit/tiles
     rm -rf "$TERRAIN_TMP"
 fi
 
-echo "Starting Citadel — this pulls a handful of container images the first"
+echo "Starting Prepper Command Desk — this pulls a handful of container images the first"
 echo "time, so it may take a few minutes..."
 
 # Real bug, confirmed 2026-09-16 by an actual tester's report (the
 # Windows installer's version of this same gap): this script used to
-# print the "Citadel is up" success banner unconditionally, regardless
+# print the "Prepper Command Desk is up" success banner unconditionally, regardless
 # of whether `docker compose up -d` actually succeeded -- on his
 # machine a mount error meant containers were only *created*, never
 # running, while the installer still claimed success. Checking the
@@ -294,7 +294,7 @@ echo "time, so it may take a few minutes..."
 # both platforms equally -- fixed here too, not just in install.bat.
 if ! docker compose up -d --build; then
     echo "============================================================"
-    echo " docker compose up -d failed -- Citadel is NOT running."
+    echo " docker compose up -d failed -- Prepper Command Desk is NOT running."
     echo " Scroll up for the real error from Docker, fix it, then run"
     echo " this script again (or just 'docker compose up -d' by hand)."
     echo "============================================================"
@@ -309,7 +309,7 @@ fi
 # compose up -d` itself needs the operator to already be in the `docker`
 # group, same as before this change. Best-effort throughout: a missing
 # systemd, a `loginctl enable-linger` failure (needs polkit permission on
-# some distros), or any of this failing outright still leaves Citadel
+# some distros), or any of this failing outright still leaves Prepper Command Desk
 # itself fully up -- backups just stay manual-only, same as before.
 if command -v systemctl >/dev/null 2>&1; then
     UNIT_DIR="$HOME/.config/systemd/user"
@@ -317,18 +317,18 @@ if command -v systemctl >/dev/null 2>&1; then
     SCRIPT_PATH="$(cd "$(dirname "$0")" && pwd)/scripts/backup-scheduled.sh"
     chmod +x "$SCRIPT_PATH" 2>/dev/null || true
 
-    cat > "$UNIT_DIR/citadel-backup.service" <<EOF
+    cat > "$UNIT_DIR/prepper-backup.service" <<EOF
 [Unit]
-Description=Citadel scheduled backup
+Description=Prepper Command Desk scheduled backup
 
 [Service]
 Type=oneshot
 ExecStart=${SCRIPT_PATH}
 EOF
 
-    cat > "$UNIT_DIR/citadel-backup.timer" <<'EOF'
+    cat > "$UNIT_DIR/prepper-backup.timer" <<'EOF'
 [Unit]
-Description=Run Citadel's scheduled backup nightly
+Description=Run Prepper Command Desk's scheduled backup nightly
 
 [Timer]
 OnCalendar=daily
@@ -339,9 +339,9 @@ Persistent=true
 WantedBy=timers.target
 EOF
 
-    if systemctl --user daemon-reload 2>/dev/null && systemctl --user enable --now citadel-backup.timer 2>/dev/null; then
+    if systemctl --user daemon-reload 2>/dev/null && systemctl --user enable --now prepper-backup.timer 2>/dev/null; then
         loginctl enable-linger "$USER" 2>/dev/null || true
-        echo "-- Nightly backup timer installed (systemctl --user status citadel-backup.timer)."
+        echo "-- Nightly backup timer installed (systemctl --user status prepper-backup.timer)."
     else
         echo "-- Couldn't install the user-level backup timer (systemd --user unavailable in this"
         echo "   environment) -- backups still work manually via Settings > Backups, or run"
@@ -358,18 +358,18 @@ EOF
     HEALTH_SCRIPT_PATH="$(cd "$(dirname "$0")" && pwd)/scripts/health-check.sh"
     chmod +x "$HEALTH_SCRIPT_PATH" 2>/dev/null || true
 
-    cat > "$UNIT_DIR/citadel-health-check.service" <<EOF
+    cat > "$UNIT_DIR/prepper-health-check.service" <<EOF
 [Unit]
-Description=Citadel dead-container health check
+Description=Prepper Command Desk dead-container health check
 
 [Service]
 Type=oneshot
 ExecStart=${HEALTH_SCRIPT_PATH}
 EOF
 
-    cat > "$UNIT_DIR/citadel-health-check.timer" <<'EOF'
+    cat > "$UNIT_DIR/prepper-health-check.timer" <<'EOF'
 [Unit]
-Description=Run Citadel's dead-container health check periodically
+Description=Run Prepper Command Desk's dead-container health check periodically
 
 [Timer]
 OnBootSec=5m
@@ -379,8 +379,8 @@ OnUnitActiveSec=15m
 WantedBy=timers.target
 EOF
 
-    if systemctl --user daemon-reload 2>/dev/null && systemctl --user enable --now citadel-health-check.timer 2>/dev/null; then
-        echo "-- Health check timer installed (systemctl --user status citadel-health-check.timer)."
+    if systemctl --user daemon-reload 2>/dev/null && systemctl --user enable --now prepper-health-check.timer 2>/dev/null; then
+        echo "-- Health check timer installed (systemctl --user status prepper-health-check.timer)."
     else
         echo "-- Couldn't install the user-level health-check timer -- run scripts/health-check.sh"
         echo "   yourself on whatever schedule you'd like instead."
@@ -395,18 +395,18 @@ EOF
     NEWS_SCRIPT_PATH="$(cd "$(dirname "$0")" && pwd)/scripts/news-scheduled.sh"
     chmod +x "$NEWS_SCRIPT_PATH" 2>/dev/null || true
 
-    cat > "$UNIT_DIR/citadel-news.service" <<EOF
+    cat > "$UNIT_DIR/prepper-news.service" <<EOF
 [Unit]
-Description=Citadel News Archive feed fetch
+Description=Prepper Command Desk News Archive feed fetch
 
 [Service]
 Type=oneshot
 ExecStart=${NEWS_SCRIPT_PATH}
 EOF
 
-    cat > "$UNIT_DIR/citadel-news.timer" <<'EOF'
+    cat > "$UNIT_DIR/prepper-news.timer" <<'EOF'
 [Unit]
-Description=Run Citadel's News Archive fetch-due check every 5 minutes
+Description=Run Prepper Command Desk's News Archive fetch-due check every 5 minutes
 
 [Timer]
 OnBootSec=2m
@@ -416,8 +416,8 @@ OnUnitActiveSec=5m
 WantedBy=timers.target
 EOF
 
-    if systemctl --user daemon-reload 2>/dev/null && systemctl --user enable --now citadel-news.timer 2>/dev/null; then
-        echo "-- News Archive fetch timer installed (systemctl --user status citadel-news.timer)."
+    if systemctl --user daemon-reload 2>/dev/null && systemctl --user enable --now prepper-news.timer 2>/dev/null; then
+        echo "-- News Archive fetch timer installed (systemctl --user status prepper-news.timer)."
     else
         echo "-- Couldn't install the user-level news-fetch timer -- run scripts/news-scheduled.sh"
         echo "   yourself on whatever schedule you'd like instead."
@@ -430,18 +430,18 @@ EOF
     SITUATION_SCRIPT_PATH="$(cd "$(dirname "$0")" && pwd)/scripts/situation-scheduled.sh"
     chmod +x "$SITUATION_SCRIPT_PATH" 2>/dev/null || true
 
-    cat > "$UNIT_DIR/citadel-situation.service" <<EOF
+    cat > "$UNIT_DIR/prepper-situation.service" <<EOF
 [Unit]
-Description=Citadel Global Situation Monitor feed fetch
+Description=Prepper Command Desk Global Situation Monitor feed fetch
 
 [Service]
 Type=oneshot
 ExecStart=${SITUATION_SCRIPT_PATH}
 EOF
 
-    cat > "$UNIT_DIR/citadel-situation.timer" <<'EOF'
+    cat > "$UNIT_DIR/prepper-situation.timer" <<'EOF'
 [Unit]
-Description=Run Citadel's Global Situation Monitor fetch-due check every 15 minutes
+Description=Run Prepper Command Desk's Global Situation Monitor fetch-due check every 15 minutes
 
 [Timer]
 OnBootSec=3m
@@ -451,8 +451,8 @@ OnUnitActiveSec=15m
 WantedBy=timers.target
 EOF
 
-    if systemctl --user daemon-reload 2>/dev/null && systemctl --user enable --now citadel-situation.timer 2>/dev/null; then
-        echo "-- Global Situation Monitor fetch timer installed (systemctl --user status citadel-situation.timer)."
+    if systemctl --user daemon-reload 2>/dev/null && systemctl --user enable --now prepper-situation.timer 2>/dev/null; then
+        echo "-- Global Situation Monitor fetch timer installed (systemctl --user status prepper-situation.timer)."
     else
         echo "-- Couldn't install the user-level situation-fetch timer -- run scripts/situation-scheduled.sh"
         echo "   yourself on whatever schedule you'd like instead."
@@ -466,18 +466,18 @@ EOF
     WEATHER_SCRIPT_PATH="$(cd "$(dirname "$0")" && pwd)/scripts/weather-scheduled.sh"
     chmod +x "$WEATHER_SCRIPT_PATH" 2>/dev/null || true
 
-    cat > "$UNIT_DIR/citadel-weather.service" <<EOF
+    cat > "$UNIT_DIR/prepper-weather.service" <<EOF
 [Unit]
-Description=Citadel weather conditions fetch
+Description=Prepper Command Desk weather conditions fetch
 
 [Service]
 Type=oneshot
 ExecStart=${WEATHER_SCRIPT_PATH}
 EOF
 
-    cat > "$UNIT_DIR/citadel-weather.timer" <<'EOF'
+    cat > "$UNIT_DIR/prepper-weather.timer" <<'EOF'
 [Unit]
-Description=Run Citadel's weather conditions fetch every 20 minutes
+Description=Run Prepper Command Desk's weather conditions fetch every 20 minutes
 
 [Timer]
 OnBootSec=1m
@@ -487,8 +487,8 @@ OnUnitActiveSec=20m
 WantedBy=timers.target
 EOF
 
-    if systemctl --user daemon-reload 2>/dev/null && systemctl --user enable --now citadel-weather.timer 2>/dev/null; then
-        echo "-- Weather fetch timer installed (systemctl --user status citadel-weather.timer)."
+    if systemctl --user daemon-reload 2>/dev/null && systemctl --user enable --now prepper-weather.timer 2>/dev/null; then
+        echo "-- Weather fetch timer installed (systemctl --user status prepper-weather.timer)."
     else
         echo "-- Couldn't install the user-level weather-fetch timer -- run scripts/weather-scheduled.sh"
         echo "   yourself on whatever schedule you'd like instead."
@@ -497,9 +497,9 @@ EOF
     METRICS_SCRIPT_PATH="$(cd "$(dirname "$0")" && pwd)/scripts/host-metrics.py"
     chmod +x "$METRICS_SCRIPT_PATH" 2>/dev/null || true
 
-    cat > "$UNIT_DIR/citadel-metrics.service" <<EOF
+    cat > "$UNIT_DIR/prepper-metrics.service" <<EOF
 [Unit]
-Description=Citadel host system metrics collector (CPU/RAM/disk/network)
+Description=Prepper Command Desk host system metrics collector (CPU/RAM/disk/network)
 
 [Service]
 Type=simple
@@ -511,8 +511,8 @@ RestartSec=5
 WantedBy=default.target
 EOF
 
-    if systemctl --user daemon-reload 2>/dev/null && systemctl --user enable --now citadel-metrics.service 2>/dev/null; then
-        echo "-- Host metrics collector installed (systemctl --user status citadel-metrics.service)."
+    if systemctl --user daemon-reload 2>/dev/null && systemctl --user enable --now prepper-metrics.service 2>/dev/null; then
+        echo "-- Host metrics collector installed (systemctl --user status prepper-metrics.service)."
     else
         echo "-- Couldn't install the user-level metrics collector -- needs the 'psutil' Python package"
         echo "   (pip install psutil) -- run scripts/host-metrics.py yourself once it's available."
@@ -569,6 +569,6 @@ EOF
 fi
 
 echo "============================================================"
-echo " Citadel is up. Open your dashboard at:"
+echo " Prepper Command Desk is up. Open your dashboard at:"
 echo "   http://localhost:8085"
 echo "============================================================"
