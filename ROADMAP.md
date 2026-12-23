@@ -28,6 +28,13 @@ see what's done and what's left without digging through a journal.
   exposed beyond it without adding your own auth layer first.
 - **Nothing phones home.** All AI, encyclopedia, and education content runs
   locally; no cloud dependency anywhere in the core stack.
+- **Rebrand finished, 2026-12-23**: the real Prepper Command Desk compass-star
+  crest (`branding/logo.jpeg`) now backs the dashboard's header image and
+  browser favicon, replacing the old "Project Citadel" castle artwork that
+  had kept running in spite of the project's own rename; the two commissioned
+  module-icon sprite sheets (`branding/module-icons.jpeg`/`-2.jpeg`, 14 icons
+  total) are sliced and wired into 14 of the dashboard's module cards,
+  replacing their emoji placeholders.
 
 ## Open work
 
@@ -56,7 +63,11 @@ see what's done and what's left without digging through a journal.
   safe to delete once confirmed nothing expects them; the internal
   container-path strings (`/citadel-appdata` and its siblings inside
   `docker-compose.yml`/`app.py`) and scattered prose comments across the
-  codebase that still say "Citadel" are cosmetic leftovers from the
+  codebase that still say "Citadel" (2026-12-23: every real user-visible
+  "Project Citadel" string is now gone — header, footer, favicon, System
+  Settings, First Aid, the map's GPX export metadata — the remaining
+  "Citadel" text is strictly internal path names and code comments, not
+  anything a user sees) are cosmetic leftovers from the
   late-2026 rename to Prepper Command Desk, harmless but not yet swept.
 - **Genuinely missing, not built anywhere yet**: a written household
   emergency plan (who does what, where everyone meets — personal to each
